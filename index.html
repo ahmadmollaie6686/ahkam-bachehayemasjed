@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b58">
+<title>احکام بچه‌های مسجد</title>
+<style>
+:root{--green:#176b58;--green2:#e8f5ef;--gold:#f3b84b;--ink:#172b27;--muted:#667873;--paper:#f5f8f6;--white:#fff;--line:#e4ece7;--red:#b64b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#145b4c,#23866c);color:white;padding:25px 18px 30px;border-radius:0 0 28px 28px}
+.top{max-width:900px;margin:auto}.badge{display:inline-block;background:#ffffff25;padding:4px 12px;border-radius:30px;font-size:12px}
+h1{font-size:27px;margin:12px 0 3px}header p{margin:0;color:#e3f5ed;font-size:14px}
+main{max-width:900px;margin:-12px auto 40px;padding:0 15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}
+.stat,.card,.lesson,.quizbox{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 15px #173e3010}
+.stat{text-align:center}.stat strong{display:block;color:var(--green);font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-title h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{border:1px solid var(--line);background:white;border-radius:17px;padding:15px;text-align:right;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+.tile:active{transform:scale(.98)}.tile .ico{font-size:25px}.tile b{display:block;margin-top:3px}.tile small{color:var(--muted)}
+.progress-wrap{height:9px;background:#e8efeb;border-radius:20px;overflow:hidden;margin-top:9px}.progress{height:100%;background:var(--gold);width:0;transition:.3s}
+.view{display:none}.view.active{display:block}.back{border:0;background:var(--green2);color:var(--green);padding:8px 14px;border-radius:12px;font:inherit;cursor:pointer;margin:8px 0}
+.lesson h2,.quizbox h2{margin:8px 0;font-size:21px}.lesson p{margin:7px 0}.note{background:#fff7e6;border-right:4px solid var(--gold);padding:10px 13px;border-radius:10px;margin:13px 0;font-size:13px}
+.steps{padding:0 22px}.steps li{margin:7px 0}.btn{background:var(--green);color:white;border:0;border-radius:13px;padding:11px 17px;font:inherit;cursor:pointer;margin-top:10px}.btn.secondary{background:var(--green2);color:var(--green)}
+.question{font-weight:bold;font-size:17px;margin:12px 0}.option{display:block;width:100%;text-align:right;background:#f8faf9;border:1px solid var(--line);padding:11px 13px;border-radius:12px;margin:8px 0;font:inherit;cursor:pointer}.option.selected{border-color:var(--green);background:var(--green2)}.option.correct{border-color:#3a9c6a;background:#e9f8ef}.option.wrong{border-color:var(--red);background:#fff0f0}
+.feedback{font-size:14px;padding:10px;border-radius:10px;margin-top:10px;display:none}.feedback.show{display:block}.muted{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+a{color:var(--green)}.hidden{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}header{padding-top:32px}.stats{gap:15px}.stat{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<span class="badge">🌱 آموزش ویژه کودکان و نوجوانان</span>
+<h1>🕌 احکام بچه‌های مسجد</h1>
+<p>یاد بگیریم، تمرین کنیم و قدم‌به‌قدم پیش برویم.</p>
+</div></header>
+<main>
+<section id="home" class="view active">
+<div class="stats">
+ <div class="stat"><strong id="doneCount">۰</strong><span>درس تکمیل‌شده</span></div>
+ <div class="stat"><strong id="scoreCount">۰</strong><span>پاسخ صحیح</span></div>
+ <div class="stat"><strong id="percentCount">۰٪</strong><span>پیشرفت درس‌ها</span></div>
+</div>
+<div class="card">
+ <b>مسیر یادگیری تو ⭐</b>
+ <div class="progress-wrap"><div class="progress" id="mainProgress"></div></div>
+ <small class="muted" id="progressText">برای شروع، یک درس را انتخاب کن.</small>
+</div>
+<div class="section-title"><h2>📚 آموزش‌ها</h2><span class="muted">مرحله‌به‌مرحله</span></div>
+<div class="grid">
+ <button class="tile" onclick="openLesson('prayer')"><span class="ico">🕌</span><b>آشنایی با نماز</b><small>رکعت‌ها و بخش‌های نماز</small></button>
+ <button class="tile" onclick="openLesson('recitation')"><span class="ico">📖</span><b>قرائت نماز</b><small>حمد و سوره و تسبیحات</small></button>
+ <button class="tile" onclick="openLesson('wudu')"><span class="ico">💧</span><b>ترتیب وضو</b><small>مراحل وضو</small></button>
+ <button class="tile" onclick="startQuiz()"><span class="ico">🎯</span><b>آزمون دانسته‌ها</b><small>چند سؤال کوتاه</small></button>
+ <button class="tile" onclick="showRecord()"><span class="ico">🏆</span><b>کارنامه من</b><small>پیشرفت و نشان‌ها</small></button>
+ <a class="tile" href="https://farsi.khamenei.ir/news-content?id=28288" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">📚</span><b>منبع احکام</b><small>رساله آموزشی</small></a>
+</div>
+<div class="note">این نسخه، نمونهٔ اولیهٔ آموزشی است. برای مسائل جزئی یا موارد اختلافی، متن رسمی رساله و استفتائات مرجع تقلید بررسی شود.</div>
+</section>
+
+<section id="lessonView" class="view">
+<button class="back" onclick="goHome()">← بازگشت به صفحه اصلی</button>
+<article class="lesson" id="lessonContent"></article>
+</section>
+
+<section id="quizView" class="view">
+<button class="back" onclick="goHome()">← بازگشت</button>
+<div class="quizbox">
+<h2>🎯 آزمون احکام نماز</h2>
+<p class="muted">گزینهٔ درست را انتخاب کن. در پایان نتیجه‌ات نمایش داده می‌شود.</p>
+<div id="quizArea"></div>
+<div id="quizFeedback" class="feedback"></div>
+<button class="btn hidden" id="nextQuestion" onclick="nextQ()">سؤال بعدی</button>
+<button class="btn hidden" id="finishQuiz" onclick="finishQ()">دیدن نتیجه</button>
+</div>
+</section>
+
+<section id="recordView" class="view">
+<button class="back" onclick="goHome()">← بازگشت</button>
+<div class="card">
+<h2>🏆 کارنامه من</h2>
+<p>درس‌های تکمیل‌شده: <b id="recordDone">۰</b></p>
+<p>پاسخ‌های صحیح: <b id="recordScore">۰</b></p>
+<p>نشان‌ها: <span id="badges">هنوز نشانی دریافت نکرده‌ای؛ ادامه بده! 🌱</span></p>
+<button class="btn secondary" onclick="resetProgress()">پاک‌کردن پیشرفت این دستگاه</button>
+<p class="muted">پیشرفت فعلاً فقط روی همین دستگاه ذخیره می‌شود و حساب کاربری یا رتبه‌بندی گروهی ندارد.</p>
+</div>
+</section>
+</main>
+<footer>تهیه‌شده برای برنامک آموزشی نوجوانان مسجد جامع گرمن 🌱</footer>
+
+<script>
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let state=JSON.parse(localStorage.getItem('ahkamProgress')||'{"done":[],"score":0}');
+const lessons={
+ prayer:{title:'آشنایی با نماز 🕌',body:`<p>نمازهای روزانه از رکعت‌های مشخصی تشکیل شده‌اند. هر رکعت بخش‌هایی مانند قیام، رکوع و دو سجده دارد.</p><ul class="steps"><li>نماز صبح: دو رکعت</li><li>نماز ظهر: چهار رکعت</li><li>نماز عصر: چهار رکعت</li><li>نماز مغرب: سه رکعت</li><li>نماز عشا: چهار رکعت</li></ul><div class="note">برای یادگیری درستِ ترتیب و شرایط نماز، آموزش مربی و متن رساله را هم دنبال کن.</div>`},
+ recitation:{title:'قرائت در رکعت‌های نماز 📖',body:`<p><b>رکعت اول و دوم:</b> در نمازهای واجب روزانه، پس از حمد باید بنابر احتیاط واجب یک سورهٔ کامل خوانده شود.</p><p><b>رکعت سوم و چهارم:</b> نمازگزار می‌تواند سورهٔ حمد یا تسبیحات اربعه را بخواند. دربارهٔ تعداد و جزئیات، طبق رساله عمل شود.</p><div class="note">نکته: خواندن چند آیه به‌جای یک سورهٔ کامل، در رکعت اول و دوم کافی نیست؛ این حکم در منبع رسمیِ استفتائات توضیح داده شده است.</div>`},
+ wudu:{title:'ترتیب وضو 💧',body:`<p>وضو را باید به ترتیب زیر انجام داد:</p><ol class="steps"><li>شستن صورت از بالای پیشانی، محل رویش مو، تا چانه.</li><li>شستن دست راست از آرنج تا نوک انگشتان.</li><li>شستن دست چپ از آرنج تا نوک انگشتان.</li><li>مسح قسمت جلوی سر با رطوبت باقی‌مانده از وضو.</li><li>مسح روی پاها از سر انگشتان تا برآمدگی روی پا.</li></ol><div class="note">این توضیح، ترتیب کلی وضوست. شرایط و جزئیات هر مرحله را از رساله آموزشی یاد بگیر.</div>`}
+};
+function save(){localStorage.setItem('ahkamProgress',JSON.stringify(state));updateStats()}
+function updateStats(){
+ const d=state.done.length, total=3, p=Math.round(d/total*100);
+ document.getElementById('doneCount').textContent=fa(d);
+ document.getElementById('scoreCount').textContent=fa(state.score);
+ document.getElementById('percentCount').textContent=fa(p)+'٪';
+ document.getElementById('mainProgress').style.width=p+'%';
+ document.getElementById('progressText').textContent=d===0?'برای شروع، یک درس را انتخاب کن.':`تا اینجا ${fa(d)} درس از ${fa(total)} درس را کامل کرده‌ای.`;
+}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function goHome(){show('home');updateStats()}
+function openLesson(key){
+ const l=lessons[key]; document.getElementById('lessonContent').innerHTML=`<h2>${l.title}</h2>${l.body}<button class="btn" onclick="completeLesson('${key}')">درس را یاد گرفتم ✓</button>`;
+ show('lessonView');
+}
+function completeLesson(key){if(!state.done.includes(key)){state.done.push(key);save()}goHome()}
+let questions=[
+ {q:'در رکعت اول و دوم نمازهای واجب روزانه، پس از حمد چه باید خواند؟',o:['یک سورهٔ کامل، بنابر احتیاط واجب','فقط یک آیه','تسبیحات اربعه'],a:0,e:'پس از حمد، بنابر احتیاط واجب یک سورهٔ کامل خوانده می‌شود.'},
+ {q:'در رکعت سوم و چهارم نماز، کدام گزینه درست است؟',o:['فقط سورهٔ توحید','حمد یا تسبیحات اربعه','هیچ ذکری لازم نیست'],a:1,e:'در رکعت سوم و چهارم، حمد یا تسبیحات اربعه خوانده می‌شود.'},
+ {q:'در وضو، پس از شستن صورت چه عضوی شسته می‌شود؟',o:['دست راست','پای چپ','سر'],a:0,e:'پس از صورت، دست راست و سپس دست چپ شسته می‌شود.'},
+ {q:'مسح سر با چه چیزی انجام می‌شود؟',o:['آب تازه از ظرف','رطوبت باقی‌مانده از وضو','دستمال خشک'],a:1,e:'مسح با رطوبت باقی‌مانده از آب وضو انجام می‌شود.'},
+ {q:'کدام گزینه ترتیب درست وضو را نشان می‌دهد؟',o:['صورت، دست راست، دست چپ، مسح سر، مسح پاها','دست‌ها، صورت، پاها، سر','صورت، پاها، دست‌ها، سر'],a:0,e:'ترتیب کلی وضو همین است: صورت، دست راست، دست چپ، مسح سر و مسح پاها.'}
+];
+let qi=0,correct=0,answered=false;
+function startQuiz(){qi=0;correct=0;show('quizView');renderQ()}
+function renderQ(){
+ answered=false;let q=questions[qi];
+ document.getElementById('quizArea').innerHTML=`<div class="muted">سؤال ${fa(qi+1)} از ${fa(questions.length)}</div><div class="question">${q.q}</div>`+q.o.map((x,i)=>`<button class="option" onclick="answerQ(${i})">${'الفبج'[i]}) ${x}</button>`).join('');
+ document.getElementById('quizFeedback').className='feedback';document.getElementById('nextQuestion').classList.add('hidden');document.getElementById('finishQuiz').classList.add('hidden');
+}
+function answerQ(i){
+ if(answered)return;answered=true;let q=questions[qi],opts=document.querySelectorAll('.option');
+ opts[i].classList.add(i===q.a?'correct':'wrong');opts[q.a].classList.add('correct');
+ if(i===q.a)correct++;
+ let f=document.getElementById('quizFeedback');f.textContent=(i===q.a?'آفرین! پاسخ درست بود. 🌟 ':'این گزینه درست نبود. ') + q.e;f.className='feedback show';
+ if(qi<questions.length-1)document.getElementById('nextQuestion').classList.remove('hidden');else document.getElementById('finishQuiz').classList.remove('hidden');
+}
+function nextQ(){qi++;renderQ()}
+function finishQ(){state.score+=correct;save();document.getElementById('quizArea').innerHTML=`<h3>نتیجه آزمون 🌟</h3><p>از ${fa(questions.length)} سؤال، به ${fa(correct)} سؤال پاسخ درست دادی.</p><p>${correct===questions.length?'عالی بود! همه پاسخ‌ها درست بود. 🏆':'آفرین به تلاشت؛ درس‌ها را دوباره مرور کن و باز هم امتحان بده.'}</p>`;document.getElementById('quizFeedback').className='feedback';document.getElementById('finishQuiz').classList.add('hidden')}
+function showRecord(){document.getElementById('recordDone').textContent=fa(state.done.length);document.getElementById('recordScore').textContent=fa(state.score);let b=[];if(state.done.length>=1)b.push('🌱 شروع‌کننده');if(state.done.length>=3)b.push('📚 یادگیرنده');if(state.score>=5)b.push('⭐ تلاشگر آزمون');document.getElementById('badges').textContent=b.join('  ')||'هنوز نشانی دریافت نکرده‌ای؛ ادامه بده! 🌱';show('recordView')}
+function resetProgress(){if(confirm('پیشرفت ذخیره‌شده روی این دستگاه پاک شود؟')){state={done:[],score:0};save();showRecord()}}
+updateStats();
+</script>
+</body></html>
