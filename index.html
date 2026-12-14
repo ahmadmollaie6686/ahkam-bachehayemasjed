@@ -28,9 +28,26 @@ main{max-width:900px;margin:-12px auto 40px;padding:0 15px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 a{color:var(--green)}.hidden{display:none!important}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}header{padding-top:32px}.stats{gap:15px}.stat{padding:17px}}
+.splash{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:22px 16px;background:linear-gradient(180deg,#e9f7ff 0%,#f7fbf8 58%,#e9f6ec 100%)}
+.splash-card{width:min(100%,520px);text-align:center;background:#ffffffd9;border:1px solid #e3eee8;border-radius:28px;padding:14px 16px 25px;box-shadow:0 12px 35px #174c3b18;overflow:hidden}
+.splash-logo{display:block;width:100%;height:auto;max-height:52svh;object-fit:contain;border-radius:20px}
+.splash h1{color:#145b4c;font-size:clamp(25px,6vw,34px);margin:10px 0 2px}
+.splash p{color:#425b53;font-size:15px;line-height:2;margin:4px auto 16px;max-width:390px}
+.start-btn{display:block;width:min(100%,310px);margin:0 auto;border:0;border-radius:18px;padding:13px 20px;background:linear-gradient(180deg,#65d92b,#31ae13);color:#fff;font: bold 21px Tahoma,sans-serif;box-shadow:0 5px 0 #258d0d,0 9px 18px #2c9b2530;cursor:pointer}
+.start-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #258d0d}
+#appShell{display:none}
 </style>
 </head>
 <body>
+<section id="welcomeScreen" class="splash">
+ <div class="splash-card">
+  <img class="splash-logo" src="logo-bacheha.png" alt="لوگوی بچه‌های مسجد؛ دو نوجوان در کنار مسجد">
+  <h1>سلام! به بچه‌های مسجد خوش اومدی 🌱</h1>
+  <p>اینجا قراره با هم احکام دینمون رو یاد بگیریم، دانسته‌هامون رو بیشتر کنیم و در مسابقات جذاب شرکت کنیم.</p>
+  <button class="start-btn" onclick="startProgram()">شروع کنیم <span aria-hidden="true">▶</span></button>
+ </div>
+</section>
+<div id="appShell">
 <header><div class="top">
 <span class="badge">🌱 آموزش ویژه کودکان و نوجوانان</span>
 <h1>🕌 احکام بچه‌های مسجد</h1>
@@ -90,6 +107,7 @@ a{color:var(--green)}.hidden{display:none!important}
 </section>
 </main>
 <footer>تهیه‌شده برای برنامک آموزشی نوجوانان مسجد جامع گرمن 🌱</footer>
+</div>
 
 <script>
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -110,6 +128,7 @@ function updateStats(){
 }
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function goHome(){show('home');updateStats()}
+function startProgram(){document.getElementById('welcomeScreen').style.display='none';document.getElementById('appShell').style.display='block';goHome()}
 function openLesson(key){
  const l=lessons[key]; document.getElementById('lessonContent').innerHTML=`<h2>${l.title}</h2>${l.body}<button class="btn" onclick="completeLesson('${key}')">درس را یاد گرفتم ✓</button>`;
  show('lessonView');
