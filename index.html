@@ -284,7 +284,88 @@ a{color:var(--green)}.hidden{display:none!important}
 .image-card b {
     margin-top: 10px;
 }
-</style>
+/* ===== طراحی جدید آزمون نماز ===== */
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.quiz-progress {
+    height: 10px;
+    background: #e5eee9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#18a77c,#65d6a5);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.quiz-question-card {
+    background: linear-gradient(145deg,#ffffff,#f0faf5);
+    border: 1px solid #d9eee4;
+    border-radius: 22px;
+    padding: 22px 16px;
+    margin-top: 18px;
+    box-shadow: 0 7px 20px rgba(23,107,88,.09);
+}
+
+.quiz-number {
+    width: 48px;
+    height: 48px;
+    margin: auto;
+    border-radius: 16px;
+    background: #176b58;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.quiz-question-card h3 {
+    text-align: center;
+    line-height: 2;
+    color: #174f43;
+    margin: 18px 0;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: 2px solid #e0eee7;
+    border-radius: 15px;
+    background: white;
+    color: #244b40;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: right;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.quiz-option:active {
+    transform: scale(.98);
+}
+
+.quiz-option:disabled {
+    opacity: 1;
+}
+
+.quiz-feedback {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 16px;
+    line-height: 2;
+}</style>
 </head>
 <body>
 <section id="welcomeScreen" class="splash">
@@ -749,21 +830,32 @@ function showPrayerQuiz() {
 
 function renderPrayerQuestion() {
     const q = prayerQuizQuestions[prayerQuizIndex];
+    const progress = ((prayerQuizIndex + 1) / prayerQuizQuestions.length) * 100;
 
     document.getElementById('lessonContent').innerHTML = `
-        <h2>آزمون نیت و تکبیرةالاحرام</h2>
+        <div class="quiz-header">
+            <h2>آزمون نیت و تکبیرةالاحرام 🕌</h2>
+            <p>ببین چقدر از درس رو یاد گرفتی!</p>
 
-        <p style="text-align:center;color:#176b58;font-weight:bold">
-            سؤال ${fa(prayerQuizIndex + 1)} از ${fa(prayerQuizQuestions.length)}
-        </p>
+            <div class="quiz-progress">
+                <div class="quiz-progress-fill" style="width:${progress}%"></div>
+            </div>
 
-        <div class="lesson-card">
+            <small>
+                سؤال ${fa(prayerQuizIndex + 1)}
+                از ${fa(prayerQuizQuestions.length)}
+            </small>
+        </div>
+
+        <div class="quiz-question-card">
+            <div class="quiz-number">${fa(prayerQuizIndex + 1)}</div>
+
             <h3>${q.q}</h3>
+
             ${q.o.map((option, i) => `
-                <button class="subject-card"
-                    style="display:block;width:100%;margin:10px 0;text-align:right"
+                <button class="quiz-option"
                     onclick="answerPrayerQuestion(${i})">
-                    ${option}
+                    ${fa(i + 1)} ـ ${option}
                 </button>
             `).join('')}
         </div>
@@ -783,14 +875,38 @@ function answerPrayerQuestion(choice) {
 
     document.getElementById('prayerQuizFeedback').dataset.answered = 'true';
 
+    const options = document.querySelectorAll('.quiz-option');
+
+    options.forEach((btn, i) => {
+        btn.disabled = true;
+
+        if (i === q.a) {
+            btn.style.background = '#e2f8eb';
+            btn.style.borderColor = '#20a464';
+            btn.style.color = '#146b42';
+        } else if (i === choice && !correct) {
+            btn.style.background = '#fff0f0';
+            btn.style.borderColor = '#e05252';
+            btn.style.color = '#b52d2d';
+        }
+    });
+
     document.getElementById('prayerQuizFeedback').innerHTML = `
-        <div class="note">
-            <b>${correct ? 'آفرین! پاسخ درست بود 🌟' : 'این پاسخ درست نبود.'}</b>
+        <div class="quiz-feedback"
+             style="background:${correct ? '#e7f8ed' : '#fff1f0'};
+                    border:1px solid ${correct ? '#a8e3bd' : '#f3c0bd'};">
+
+            <b style="color:${correct ? '#16834b' : '#c0392b'}">
+                ${correct ? 'آفرین! پاسخ درست بود 🌟' : 'این پاسخ درست نبود!'}
+            </b>
+
             <p>${q.e}</p>
         </div>
 
         <button class="btn" onclick="nextPrayerQuestion()">
-            ${prayerQuizIndex === prayerQuizQuestions.length - 1 ? 'مشاهده نتیجه' : 'سؤال بعدی'}
+            ${prayerQuizIndex === prayerQuizQuestions.length - 1
+                ? 'مشاهده نتیجه 🎉'
+                : 'سؤال بعدی ←'}
         </button>
     `;
 }
