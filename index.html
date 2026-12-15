@@ -705,17 +705,118 @@ function changePrayerCard(direction) {
     renderPrayerCard();
 }
 
-  function showPrayerQuiz() {
+let prayerQuizIndex = 0;
+let prayerQuizScore = 0;
+
+const prayerQuizQuestions = [
+    {
+        q: 'نیت نماز یعنی چه؟',
+        o: ['بلند گفتن نام نماز', 'قصد انجام نماز برای رضایت خدا', 'گرفتن وضو'],
+        a: 1,
+        e: 'نیت یعنی بدانیم چه نمازی می‌خوانیم و آن را برای خدا انجام دهیم.'
+    },
+    {
+        q: 'آیا لازم است نیت نماز را به زبان بگوییم؟',
+        o: ['بله، همیشه', 'خیر، لازم نیست', 'فقط در نماز صبح'],
+        a: 1,
+        e: 'همین که قصد و نوع نماز مشخص باشد، گفتن آن با زبان لازم نیست.'
+    },
+    {
+        q: 'تکبیرةالاحرام چیست؟',
+        o: ['گفتن الله اکبر در آغاز نماز', 'خواندن سوره حمد', 'ذکر رکوع'],
+        a: 0,
+        e: 'با گفتن الله اکبر در آغاز نماز، نمازگزار وارد نماز می‌شود.'
+    },
+    {
+        q: 'تکبیرةالاحرام باید چگونه گفته شود؟',
+        o: ['به هر زبانی', 'به زبان عربی و با تلفظ صحیح', 'فقط در دل'],
+        a: 1,
+        e: 'تکبیرةالاحرام باید به زبان عربی و با تلفظ صحیح ادا شود.'
+    },
+    {
+        q: 'هنگام گفتن تکبیرةالاحرام بدن باید چگونه باشد؟',
+        o: ['در حال حرکت', 'بی‌حرکت و آرام', 'در حال راه رفتن'],
+        a: 1,
+        e: 'هنگام گفتن تکبیرةالاحرام، بدن باید آرام و بی‌حرکت باشد.'
+    }
+];
+
+function showPrayerQuiz() {
+    prayerQuizIndex = 0;
+    prayerQuizScore = 0;
+    renderPrayerQuestion();
+}
+
+function renderPrayerQuestion() {
+    const q = prayerQuizQuestions[prayerQuizIndex];
+
     document.getElementById('lessonContent').innerHTML = `
         <h2>آزمون نیت و تکبیرةالاحرام</h2>
-        <p>آموزش این درس به پایان رسید.</p>
-        <div class="note">
-            حالا وقت سنجش یادگیری است!
-            <p>آزمون اختصاصی این درس به‌زودی اضافه می‌شود.</p>
+
+        <p style="text-align:center;color:#176b58;font-weight:bold">
+            سؤال ${fa(prayerQuizIndex + 1)} از ${fa(prayerQuizQuestions.length)}
+        </p>
+
+        <div class="lesson-card">
+            <h3>${q.q}</h3>
+            ${q.o.map((option, i) => `
+                <button class="subject-card"
+                    style="display:block;width:100%;margin:10px 0;text-align:right"
+                    onclick="answerPrayerQuestion(${i})">
+                    ${option}
+                </button>
+            `).join('')}
         </div>
-        <button class="btn" onclick="showPrayerMenu()">
-            بازگشت به بخش‌های نماز
+
+        <div id="prayerQuizFeedback"></div>
+    `;
+}
+
+function answerPrayerQuestion(choice) {
+    const q = prayerQuizQuestions[prayerQuizIndex];
+
+    if (document.getElementById('prayerQuizFeedback').dataset.answered) return;
+
+    const correct = choice === q.a;
+
+    if (correct) prayerQuizScore++;
+
+    document.getElementById('prayerQuizFeedback').dataset.answered = 'true';
+
+    document.getElementById('prayerQuizFeedback').innerHTML = `
+        <div class="note">
+            <b>${correct ? 'آفرین! پاسخ درست بود 🌟' : 'این پاسخ درست نبود.'}</b>
+            <p>${q.e}</p>
+        </div>
+
+        <button class="btn" onclick="nextPrayerQuestion()">
+            ${prayerQuizIndex === prayerQuizQuestions.length - 1 ? 'مشاهده نتیجه' : 'سؤال بعدی'}
         </button>
+    `;
+}
+
+function nextPrayerQuestion() {
+    prayerQuizIndex++;
+
+    if (prayerQuizIndex >= prayerQuizQuestions.length) {
+        showPrayerQuizResult();
+    } else {
+        renderPrayerQuestion();
+    }
+}
+
+function showPrayerQuizResult() {
+    document.getElementById('lessonContent').innerHTML = `
+        <h2>نتیجه آزمون 🎉</h2>
+        <div class="lesson-card" style="text-align:center">
+            <h1 style="color:#176b58">
+                ${fa(prayerQuizScore)} از ${fa(prayerQuizQuestions.length)}
+            </h1>
+            <p>تعداد پاسخ‌های صحیح شما</p>
+        </div>
+
+        <button class="btn" onclick="showPrayerQuiz()">تلاش دوباره</button>
+        <button class="back" onclick="showPrayerMenu()">بازگشت به بخش‌های نماز</button>
     `;
 }
 function completeLesson(key){if(!state.done.includes(key)){state.done.push(key);save()}goHome()}
