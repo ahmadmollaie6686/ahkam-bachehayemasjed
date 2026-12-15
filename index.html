@@ -293,13 +293,17 @@ function updateStats(){
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function goHome(){show('home');updateStats()}
 function startProgram(){document.getElementById('welcomeScreen').style.display='none';document.getElementById('appShell').style.display='block';goHome()}
-    function openGender(gender) {
+    let currentGender = 'boys';
+
+function openGender(gender) {
+    currentGender = gender;
+
     if (gender === 'boys') {
         show('boysHome');
     } else if (gender === 'girls') {
         show('girlsHome');
     }
-    }
+}
 function openLesson(key){
  const l=lessons[key]; document.getElementById('lessonContent').innerHTML=`<h2>${l.title}</h2>${l.body}<button class="btn" onclick="completeLesson('${key}')">درس را یاد گرفتم ✓</button>`;
  show('lessonView');
