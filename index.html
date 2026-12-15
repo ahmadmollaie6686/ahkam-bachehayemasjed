@@ -295,9 +295,9 @@ function goHome(){show('home');updateStats()}
 function startProgram(){document.getElementById('welcomeScreen').style.display='none';document.getElementById('appShell').style.display='block';goHome()}
     function openGender(gender) {
     if (gender === 'boys') {
-        alert('به بخش آموزش احکام پسران خوش آمدی 🌱');
+        show('boysHome');
     } else if (gender === 'girls') {
-        alert('به بخش آموزش احکام دختران خوش آمدی 🌸');
+        show('girlsHome');
     }
     }
 function openLesson(key){
