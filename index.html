@@ -71,7 +71,53 @@ a{color:var(--green)}.hidden{display:none!important}
 
 .path-card:active {
     transform: scale(.98);
-}</style>
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.subject-card {
+    min-height: 135px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 18px;
+    padding: 16px 10px;
+    text-align: center;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #173e3010;
+}
+
+.subject-card span {
+    display: block;
+    font-size: 30px;
+}
+
+.subject-card b {
+    display: block;
+    margin-top: 5px;
+}
+
+.subject-card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.subject-card.disabled {
+    opacity: .55;
+    cursor: default;
+    background: #f1f4f2;
+}
+
+@media (min-width: 650px) {
+    .subject-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}}</style>
 </head>
 <body>
 <section id="welcomeScreen" class="splash">
@@ -105,7 +151,96 @@ a{color:var(--green)}.hidden{display:none!important}
 </div>
 
 </section>
+<!-- صفحه اصلی آموزش پسران -->
+<section id="boysHome" class="view">
 
+<button class="back" onclick="goHome()">← بازگشت</button>
+
+<div class="card">
+<h2>👦 آموزش احکام ویژه پسران</h2>
+<p>به مسیر یادگیری احکام و تکالیف دینی خوش آمدی.</p>
+</div>
+
+<div class="subject-grid">
+
+<button class="subject-card" onclick="openLesson('prayer')">
+<span>🕌</span>
+<b>آموزش نماز</b>
+<small>شروع یادگیری ←</small>
+</button>
+
+<div class="subject-card disabled">
+<span>💧</span>
+<b>آموزش وضو</b>
+<small>به‌زودی</small>
+</div>
+
+<div class="subject-card disabled">
+<span>🚿</span>
+<b>آموزش غسل</b>
+<small>به‌زودی</small>
+</div>
+
+<div class="subject-card disabled">
+<span>🌱</span>
+<b>آموزش تیمم</b>
+<small>به‌زودی</small>
+</div>
+
+<div class="subject-card disabled">
+<span>🌙</span>
+<b>آموزش روزه</b>
+<small>به‌زودی</small>
+</div>
+
+</div>
+</section>
+
+
+<!-- صفحه اصلی آموزش دختران -->
+<section id="girlsHome" class="view">
+
+<button class="back" onclick="goHome()">← بازگشت</button>
+
+<div class="card">
+<h2>👧 آموزش احکام ویژه دختران</h2>
+<p>به مسیر یادگیری احکام و تکالیف دینی خوش آمدی.</p>
+</div>
+
+<div class="subject-grid">
+
+<button class="subject-card" onclick="openLesson('prayer')">
+<span>🕌</span>
+<b>آموزش نماز</b>
+<small>شروع یادگیری ←</small>
+</button>
+
+<div class="subject-card disabled">
+<span>💧</span>
+<b>آموزش وضو</b>
+<small>به‌زودی</small>
+</div>
+
+<div class="subject-card disabled">
+<span>🚿</span>
+<b>آموزش غسل</b>
+<small>به‌زودی</small>
+</div>
+
+<div class="subject-card disabled">
+<span>🌱</span>
+<b>آموزش تیمم</b>
+<small>به‌زودی</small>
+</div>
+
+<div class="subject-card disabled">
+<span>🌙</span>
+<b>آموزش روزه</b>
+<small>به‌زودی</small>
+</div>
+
+</div>
+</section>
 <section id="lessonView" class="view">
 <button class="back" onclick="goHome()">← بازگشت به صفحه اصلی</button>
 <article class="lesson" id="lessonContent"></article>
