@@ -515,14 +515,78 @@ function openRecord() {
 }
 
 function openLesson(key) {
+    show('lessonView');
+
+    if (key === 'prayer') {
+        showPrayerMenu();
+        return;
+    }
+
     const l = lessons[key];
 
     document.getElementById('lessonContent').innerHTML =
-        `<h2>${l.title}</h2>${l.body}<button class="btn" onclick="completeLesson('${key}')">درس را یاد گرفتم ✓</button>`;
-
-    show('lessonView');
+        `<h2>${l.title}</h2>${l.body}
+        <button class="btn" onclick="completeLesson('${key}')">
+        درس را یاد گرفتم ✓</button>`;
 }
 
+function showPrayerMenu() {
+    document.getElementById('lessonContent').innerHTML = `
+        <h2>🕌 بخش‌های آموزش نماز</h2>
+        <p>یکی از قسمت‌های نماز را انتخاب کن:</p>
+
+        <div class="subject-grid">
+            <button class="subject-card" onclick="openPrayerPart('niyat')">
+                <b>نیت و تکبیرةالاحرام</b>
+                <small>شروع نماز</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('ghiyam')">
+                <b>قیام و قرائت</b>
+                <small>حمد و سوره</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('rokou')">
+                <b>رکوع</b>
+                <small>آموزش رکوع</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('sajdeh')">
+                <b>سجده</b>
+                <small>آموزش سجده</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('tashahhod')">
+                <b>تشهد</b>
+                <small>ذکر تشهد</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('salam')">
+                <b>سلام</b>
+                <small>پایان نماز</small>
+            </button>
+        </div>
+    `;
+}
+
+function openPrayerPart(part) {
+    const parts = {
+        niyat: 'نیت و تکبیرةالاحرام',
+        ghiyam: 'قیام و قرائت',
+        rokou: 'رکوع',
+        sajdeh: 'سجده',
+        tashahhod: 'تشهد',
+        salam: 'سلام'
+    };
+
+    document.getElementById('lessonContent').innerHTML = `
+        <h2>${parts[part]}</h2>
+        <p>محتوای آموزشی این قسمت به‌زودی اضافه می‌شود. 🌱</p>
+        <button class="btn" onclick="showPrayerMenu()">
+            بازگشت به بخش‌های نماز
+        </button>
+    `;
+}
 function completeLesson(key){if(!state.done.includes(key)){state.done.push(key);save()}goHome()}
 let questions=[
  {q:'در رکعت اول و دوم نمازهای واجب روزانه، پس از حمد چه باید خواند؟',o:['یک سورهٔ کامل، بنابر احتیاط واجب','فقط یک آیه','تسبیحات اربعه'],a:0,e:'پس از حمد، بنابر احتیاط واجب یک سورهٔ کامل خوانده می‌شود.'},
