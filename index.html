@@ -275,13 +275,37 @@ a{color:var(--green)}.hidden{display:none!important}
 
 <script>
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-let state=JSON.parse(localStorage.getItem('ahkamProgress')||'{"done":[],"score":0}');
+let emptyProgress = () => ({done:[], score:0});
+
+let allProgress = JSON.parse(
+    localStorage.getItem('ahkamProgressByGender') || 'null'
+);
+
+if (!allProgress) {
+    let oldProgress = JSON.parse(
+        localStorage.getItem('ahkamProgress') || '{"done":[],"score":0}'
+    );
+
+    allProgress = {
+        boys: oldProgress,
+        girls: emptyProgress()
+    };
+}
+
+let state = allProgress.boys;
 const lessons={
  prayer:{title:'آشنایی با نماز 🕌',body:`<p>نمازهای روزانه از رکعت‌های مشخصی تشکیل شده‌اند. هر رکعت بخش‌هایی مانند قیام، رکوع و دو سجده دارد.</p><ul class="steps"><li>نماز صبح: دو رکعت</li><li>نماز ظهر: چهار رکعت</li><li>نماز عصر: چهار رکعت</li><li>نماز مغرب: سه رکعت</li><li>نماز عشا: چهار رکعت</li></ul><div class="note">برای یادگیری درستِ ترتیب و شرایط نماز، آموزش مربی و متن رساله را هم دنبال کن.</div>`},
  recitation:{title:'قرائت در رکعت‌های نماز 📖',body:`<p><b>رکعت اول و دوم:</b> در نمازهای واجب روزانه، پس از حمد باید بنابر احتیاط واجب یک سورهٔ کامل خوانده شود.</p><p><b>رکعت سوم و چهارم:</b> نمازگزار می‌تواند سورهٔ حمد یا تسبیحات اربعه را بخواند. دربارهٔ تعداد و جزئیات، طبق رساله عمل شود.</p><div class="note">نکته: خواندن چند آیه به‌جای یک سورهٔ کامل، در رکعت اول و دوم کافی نیست؛ این حکم در منبع رسمیِ استفتائات توضیح داده شده است.</div>`},
  wudu:{title:'ترتیب وضو 💧',body:`<p>وضو را باید به ترتیب زیر انجام داد:</p><ol class="steps"><li>شستن صورت از بالای پیشانی، محل رویش مو، تا چانه.</li><li>شستن دست راست از آرنج تا نوک انگشتان.</li><li>شستن دست چپ از آرنج تا نوک انگشتان.</li><li>مسح قسمت جلوی سر با رطوبت باقی‌مانده از وضو.</li><li>مسح روی پاها از سر انگشتان تا برآمدگی روی پا.</li></ol><div class="note">این توضیح، ترتیب کلی وضوست. شرایط و جزئیات هر مرحله را از رساله آموزشی یاد بگیر.</div>`}
 };
-function save(){localStorage.setItem('ahkamProgress',JSON.stringify(state));updateStats()}
+function save(){
+    allProgress[currentGender] = state;
+    localStorage.setItem(
+        'ahkamProgressByGender',
+        JSON.stringify(allProgress)
+    );
+    updateStats();
+}
 function updateStats(){
  const d=state.done.length, total=3, p=Math.round(d/total*100);
  document.getElementById('doneCount').textContent=fa(d);
@@ -297,6 +321,7 @@ function startProgram(){document.getElementById('welcomeScreen').style.display='
 
 function openGender(gender) {
     currentGender = gender;
+    state = allProgress[currentGender];
 
     if (gender === 'boys') {
         show('boysHome');
