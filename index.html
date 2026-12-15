@@ -117,7 +117,51 @@ a{color:var(--green)}.hidden{display:none!important}
     .subject-grid {
         grid-template-columns: repeat(3, 1fr);
     }
-}}</style>
+}
+
+.lesson-header {
+    background: linear-gradient(135deg, #176b58, #36a887);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 22px;
+    margin: 18px 0;
+    box-shadow: 0 5px 15px #176b5830;
+}
+
+.lesson-icon {
+    font-size: 45px;
+    margin-bottom: 8px;
+}
+
+.lesson-header h1 {
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.lesson-header p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.lesson {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 18px;
+    margin: 15px 0;
+    box-shadow: 0 4px 15px #00000010;
+    line-height: 2.2;
+}
+
+.lesson .btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: bold;
+}</style>
 </head>
 <body>
 <section id="welcomeScreen" class="splash">
@@ -257,10 +301,13 @@ a{color:var(--green)}.hidden{display:none!important}
 </button>
 </div>
 </section>
-<section id="lessonView" class="view">
-<button class="back" onclick="goHome()">← بازگشت به صفحه اصلی</button>
-<article class="lesson" id="lessonContent"></article>
-</section>
+<section id="lessonView" class="view"><button class="back" onclick="goHome()">← بازگشت به صفحه آموزش</button>
+
+  <div class="lesson-header">
+    <div class="lesson-icon">📖</div>
+    <h1>آموزش نماز</h1>
+    <p>قدم‌به‌قدم نماز را یاد بگیریم 🌱</p>
+  </div>  <article class="lesson" id="lessonContent"></article></section>
 
 <section id="quizView" class="view">
 <button class="back" onclick="goHome()">← بازگشت</button>
