@@ -558,7 +558,7 @@ function showPrayerMenu() {
 
             <button class="subject-card" onclick="openPrayerPart('tashahhod')">
                 <b>تشهد</b>
-                <small>ذکر تشهد</small>
+                <small>آموزش تشهد</small>
             </button>
 
             <button class="subject-card" onclick="openPrayerPart('salam')">
@@ -569,19 +569,150 @@ function showPrayerMenu() {
     `;
 }
 
+
+let prayerCardIndex = 0;
+let activePrayerPart = 'niyat';
+
+const niyatCards = [
+    {
+        title: 'نیت نماز یعنی چه؟',
+        body: `
+            <p>اولین کاری که برای شروع نماز باید انجام بدهیم، نیت است.</p>
+            <div class="note">
+                نیت یعنی انسان بداند چه نمازی می‌خواهد بخواند و آن را برای رضایت خداوند به‌جا آورد.
+            </div>
+            <p><b>مثال:</b></p>
+            <p>«چهار رکعت نماز ظهر می‌خوانم، قربتاً الی‌الله»</p>
+        `
+    },
+    {
+        title: 'آیا نیت باید به زبان گفته شود؟',
+        body: `
+            <p>خیر، لازم نیست نیت را به زبان بیاوریم یا حتماً آن را بر زبان جاری کنیم.</p>
+            <div class="note">
+                همین که بدانی چه نمازی می‌خوانی و برای خدا نماز را شروع کنی، کافی است.
+            </div>
+        `
+    },
+    {
+        title: 'آیا باید نوع نماز را مشخص کنیم؟',
+        body: `
+            <p>بله، باید بدانی کدام نماز را می‌خوانی؛ مثل صبح، ظهر، عصر، مغرب یا عشا.</p>
+            <div class="note">
+                لازم نیست حتماً نام نماز را بر زبان بیاوری؛ همین که در نیت خود آن را مشخص کرده باشی کافی است.
+            </div>
+        `
+    },
+    {
+        title: 'تکبیرةالاحرام چیست؟',
+        body: `
+            <p>تکبیرةالاحرام یکی از واجبات رکنی نماز است که با گفتن آن انسان وارد نماز می‌شود.</p>
+            <div class="note">
+                در ابتدای نماز واجب است بگوییم:
+                <h2 style="text-align:center;direction:rtl">اللّٰهُ أَکْبَر</h2>
+                یعنی خداوند بزرگ است.
+            </div>
+        `
+    },
+    {
+        title: 'احکام تکبیرةالاحرام',
+        body: `
+            <ul class="steps">
+                <li>گفتن تکبیرةالاحرام در اول نماز واجب است و اگر گفته نشود، نماز باطل است؛ چه عمداً و چه سهواً.</li>
+                <li>باید به زبان عربی و با تلفظ درست ادا شود.</li>
+                <li>هنگام گفتن تکبیرةالاحرام بدن باید بی‌حرکت و آرام باشد.</li>
+                <li>نباید آن را عمداً دوبار گفت. اگر نمازگزار پس از گفتن صحیح تکبیرةالاحرام، عمداً دوباره به قصد تکبیرةالاحرام بگوید، نمازش باطل می‌شود.</li>
+            </ul>
+        `
+    },
+    {
+        title: 'اگر تکبیرةالاحرام را فراموش کنیم چه می‌شود؟',
+        body: `
+            <p>اگر کسی بدون گفتن تکبیرةالاحرام وارد نماز شود، نمازش صحیح نیست.</p>
+            <div class="note">
+                باید نماز را با تکبیرةالاحرام صحیح آغاز کند.
+            </div>
+        `
+    }
+];
+
 function openPrayerPart(part) {
-    const parts = {
-        niyat: 'نیت و تکبیرةالاحرام',
-        ghiyam: 'قیام و قرائت',
-        rokou: 'رکوع',
-        sajdeh: 'سجده',
-        tashahhod: 'تشهد',
-        salam: 'سلام'
-    };
+    prayerCardIndex = 0;
+
+    if (part === 'niyat') {
+        renderPrayerCard();
+    } else {
+        document.getElementById('lessonContent').innerHTML = `
+            <h2>این بخش به‌زودی آماده می‌شود</h2>
+            <p>آموزش این قسمت در حال آماده‌سازی است.</p>
+            <button class="btn" onclick="showPrayerMenu()">
+                بازگشت به بخش‌های نماز
+            </button>
+        `;
+    }
+
+    show('lessonView');
+}
+
+function renderPrayerCard() {
+    const card = niyatCards[prayerCardIndex];
 
     document.getElementById('lessonContent').innerHTML = `
-        <h2>${parts[part]}</h2>
-        <p>محتوای آموزشی این قسمت به‌زودی اضافه می‌شود. 🌱</p>
+        <div class="note" style="text-align:center">
+            درس اول: نیت و تکبیرةالاحرام
+        </div>
+
+        <p style="text-align:center;color:#176b58;font-weight:bold">
+            کارت ${fa(prayerCardIndex + 1)} از ${fa(niyatCards.length)}
+        </p>
+
+        <div class="lesson-card">
+            <h2>${card.title}</h2>
+            ${card.body}
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:22px">
+            <button class="btn" style="flex:1"
+                onclick="changePrayerCard(-1)"
+                ${prayerCardIndex === 0 ? 'disabled' : ''}>
+                قبلی
+            </button>
+
+            <button class="btn" style="flex:1"
+                onclick="changePrayerCard(1)">
+                ${prayerCardIndex === niyatCards.length - 1 ? 'رفتن به آزمون' : 'بعدی'}
+            </button>
+        </div>
+
+        <button class="back" style="margin-top:18px"
+            onclick="showPrayerMenu()">
+            بازگشت به بخش‌های نماز
+        </button>
+    `;
+}
+
+function changePrayerCard(direction) {
+    const nextIndex = prayerCardIndex + direction;
+
+    if (nextIndex < 0) return;
+
+    if (nextIndex >= niyatCards.length) {
+        showPrayerQuiz();
+        return;
+    }
+
+    prayerCardIndex = nextIndex;
+    renderPrayerCard();
+}
+
+  function showPrayerQuiz() {
+    document.getElementById('lessonContent').innerHTML = `
+        <h2>آزمون نیت و تکبیرةالاحرام</h2>
+        <p>آموزش این درس به پایان رسید.</p>
+        <div class="note">
+            حالا وقت سنجش یادگیری است!
+            <p>آزمون اختصاصی این درس به‌زودی اضافه می‌شود.</p>
+        </div>
         <button class="btn" onclick="showPrayerMenu()">
             بازگشت به بخش‌های نماز
         </button>
