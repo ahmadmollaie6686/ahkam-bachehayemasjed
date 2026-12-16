@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b58">
+<title>احکام بچه‌های مسجد</title>
+<style>
+:root{--green:#176b58;--green2:#e8f5ef;--gold:#f3b84b;--ink:#172b27;--muted:#667873;--paper:#f5f8f6;--white:#fff;--line:#e4ece7;--red:#b64b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#145b4c,#23866c);color:white;padding:25px 18px 30px;border-radius:0 0 28px 28px}
+.top{max-width:900px;margin:auto}.badge{display:inline-block;background:#ffffff25;padding:4px 12px;border-radius:30px;font-size:12px}
+h1{font-size:27px;margin:12px 0 3px}header p{margin:0;color:#e3f5ed;font-size:14px}
+main{max-width:900px;margin:-12px auto 40px;padding:0 15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}
+.stat,.card,.lesson,.quizbox{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 15px #173e3010}
+.stat{text-align:center}.stat strong{display:block;color:var(--green);font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-title h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{border:1px solid var(--line);background:white;border-radius:17px;padding:15px;text-align:right;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+.tile:active{transform:scale(.98)}.tile .ico{font-size:25px}.tile b{display:block;margin-top:3px}.tile small{color:var(--muted)}
+.progress-wrap{height:9px;background:#e8efeb;border-radius:20px;overflow:hidden;margin-top:9px}.progress{height:100%;background:var(--gold);width:0;transition:.3s}
+.view{display:none}.view.active{display:block}.back{border:0;background:var(--green2);color:var(--green);padding:8px 14px;border-radius:12px;font:inherit;cursor:pointer;margin:8px 0}
+.lesson h2,.quizbox h2{margin:8px 0;font-size:21px}.lesson p{margin:7px 0}.note{background:#fff7e6;border-right:4px solid var(--gold);padding:10px 13px;border-radius:10px;margin:13px 0;font-size:13px}
+.steps{padding:0 22px}.steps li{margin:7px 0}.btn{background:var(--green);color:white;border:0;border-radius:13px;padding:11px 17px;font:inherit;cursor:pointer;margin-top:10px}.btn.secondary{background:var(--green2);color:var(--green)}
+.question{font-weight:bold;font-size:17px;margin:12px 0}.option{display:block;width:100%;text-align:right;background:#f8faf9;border:1px solid var(--line);padding:11px 13px;border-radius:12px;margin:8px 0;font:inherit;cursor:pointer}.option.selected{border-color:var(--green);background:var(--green2)}.option.correct{border-color:#3a9c6a;background:#e9f8ef}.option.wrong{border-color:var(--red);background:#fff0f0}
+.feedback{font-size:14px;padding:10px;border-radius:10px;margin-top:10px;display:none}.feedback.show{display:block}.muted{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+a{color:var(--green)}.hidden{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}header{padding-top:32px}.stats{gap:15px}.stat{padding:17px}}
+.splash{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:22px 16px;background:linear-gradient(180deg,#e9f7ff 0%,#f7fbf8 58%,#e9f6ec 100%)}
+.splash-card{width:min(100%,520px);text-align:center;background:#ffffffd9;border:1px solid #e3eee8;border-radius:28px;padding:14px 16px 25px;box-shadow:0 12px 35px #174c3b18;overflow:visible}
+.splash-logo {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+.splash h1{color:#145b4c;font-size:clamp(25px,6vw,34px);margin:10px 0 2px}
+.splash p{color:#425b53;font-size:15px;line-height:2;margin:4px auto 16px;max-width:390px}
+.start-btn{display:block;width:min(100%,310px);margin:0 auto;border:0;border-radius:18px;padding:13px 20px;background:linear-gradient(180deg,#65d92b,#31ae13);color:#fff;font: bold 21px Tahoma,sans-serif;box-shadow:0 5px 0 #258d0d,0 9px 18px #2c9b2530;cursor:pointer}
+.start-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #258d0d}
+#appShell{display:none}
+.path-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px 0;
+}
+
+.path-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.path-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+}
+
+.path-card:active {
+    transform: scale(.98);
+}
+
+.game-world-card{
+    min-height:118px;display:flex;align-items:center;gap:18px;padding:18px 22px;
+    border:1px solid #244c70;border-radius:22px;cursor:pointer;color:#fff;text-align:right;
+    background:radial-gradient(circle at 85% 15%,#4cc9a5 0,transparent 34%),linear-gradient(125deg,#142c50,#176b70 58%,#159078);
+    box-shadow:0 7px 18px #123c3b25;font-family:inherit;
+}
+.game-world-card .game-world-icon{font-size:48px;line-height:1;flex:0 0 auto}
+.game-world-card b{display:block;font-size:21px;margin-bottom:7px}
+.game-world-card small{display:block;color:#d9fff3;font-size:14px;line-height:1.8}
+.game-world-card:active{transform:scale(.985)}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.subject-card {
+    min-height: 135px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 18px;
+    padding: 16px 10px;
+    text-align: center;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #173e3010;
+}
+
+.subject-card span {
+    display: block;
+    font-size: 30px;
+}
+
+.subject-card b {
+    display: block;
+    margin-top: 5px;
+}
+
+.subject-card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.subject-card.disabled {
+    opacity: .55;
+    cursor: default;
+    background: #f1f4f2;
+}
+
+@media (min-width: 650px) {
+    .subject-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.lesson-header {
+    background: linear-gradient(135deg, #176b58, #36a887);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 22px;
+    margin: 18px 0;
+    box-shadow: 0 5px 15px #176b5830;
+}
+
+.lesson-icon {
+    font-size: 45px;
+    margin-bottom: 8px;
+}
+
+.lesson-header h1 {
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.lesson-header p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.lesson {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 18px;
+    margin: 15px 0;
+    box-shadow: 0 4px 15px #00000010;
+    line-height: 2.2;
+}
+
+.lesson .btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: bold;
+}
+/* ===== تم اختصاصی پسران ===== */
+#boysHome .gender-header {
+    background: linear-gradient(135deg, #123d63, #1683a7);
+    color: white;
+    padding: 25px 18px;
+    border-radius: 24px;
+    text-align: center;
+    margin: 15px 0 22px;
+    box-shadow: 0 8px 20px #176b9b30;
+}
+
+#boysHome .gender-header .hero-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+#boysHome .gender-header h2 {
+    color: white;
+    margin: 5px 0;
+}
+
+#boysHome .gender-header p {
+    color: #e0f3ff;
+}
+
+#boysHome .subject-card {
+    background: linear-gradient(145deg, #fff, #eaf5ff);
+    border: 1px solid #c9e2f5;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px #164c7020;
+}
+
+#boysHome .subject-card span,
+#girlsHome .subject-card span {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+#boysHome .subject-card b {
+    color: #164d75;
+}
+
+#boysHome .subject-card small {
+    color: #3982a8;
+}
+
+#boysHome .back {
+    background: #e4f2ff;
+    color: #164d75;
+}
+
+
+/* ===== تم اختصاصی دختران ===== */
+#girlsHome .gender-header {
+    background: linear-gradient(135deg, #75428d, #c15d9e);
+    color: white;
+    padding: 25px 18px;
+    border-radius: 24px;
+    text-align: center;
+    margin: 15px 0 22px;
+    box-shadow: 0 8px 20px #a34d9130;
+}
+
+#girlsHome .gender-header .hero-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+#girlsHome .gender-header h2 {
+    color: white;
+    margin: 5px 0;
+}
+
+#girlsHome .gender-header p {
+    color: #ffeafa;
+}
+
+#girlsHome .subject-card {
+    background: linear-gradient(145deg, #fff, #fff0f8);
+    border: 1px solid #f0cce3;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px #a34d9120;
+}
+
+#girlsHome .subject-card b {
+    color: #824477;
+}
+
+#girlsHome .subject-card small {
+    color: #ae6097;
+}
+
+#girlsHome .back {
+    background: #fceaf5;
+    color: #824477;
+}
+.image-card {
+    overflow: hidden;
+    padding: 0 0 14px;
+}
+
+.image-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    border-radius: 18px 18px 0 0;
+    background: #ffffff;
+}
+
+.image-card b,
+.image-card small {
+    display: block;
+    padding: 0 8px;
+}
+
+.image-card b {
+    margin-top: 10px;
+}
+/* ===== طراحی جدید آزمون نماز ===== */
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.quiz-progress {
+    height: 10px;
+    background: #e5eee9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#18a77c,#65d6a5);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.quiz-question-card {
+    background: linear-gradient(145deg,#ffffff,#f0faf5);
+    border: 1px solid #d9eee4;
+    border-radius: 22px;
+    padding: 22px 16px;
+    margin-top: 18px;
+    box-shadow: 0 7px 20px rgba(23,107,88,.09);
+}
+
+.quiz-number {
+    width: 48px;
+    height: 48px;
+    margin: auto;
+    border-radius: 16px;
+    background: #176b58;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.quiz-question-card h3 {
+    text-align: center;
+    line-height: 2;
+    color: #174f43;
+    margin: 18px 0;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: 2px solid #e0eee7;
+    border-radius: 15px;
+    background: white;
+    color: #244b40;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: right;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.quiz-option:active {
+    transform: scale(.98);
+}
+
+.quiz-option:disabled {
+    opacity: 1;
+}
+
+.quiz-feedback {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 16px;
+    line-height: 2;
+}
+/* کارت زیبا و هماهنگ بازی مار در صفحه انتخاب بخش‌ها */
+.snake-entry-card{
+  position:relative;overflow:hidden;isolation:isolate;
+  width:100%;min-height:235px!important;padding:0 0 16px!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;text-align:center;
+  border:1px solid #263d60!important;border-radius:22px!important;
+  background:linear-gradient(155deg,#172b49 0%,#101a2d 72%,#0d1728 100%)!important;
+  color:#f3f7ff!important;box-shadow:0 8px 22px #10243b20!important;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.snake-entry-card:before{
+  content:"";position:absolute;z-index:-1;width:170px;height:170px;border-radius:50%;
+  background:#2d6bc51c;top:-75px;right:-48px;
+}
+.snake-entry-card:active{transform:translateY(2px) scale(.985);box-shadow:0 3px 10px #10243b25!important}
+.snake-entry-art{
+  height:150px;width:100%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 48%,#28558a55 0,#1a345622 42%,transparent 72%);
+}
+.snake-entry-art span{
+  width:82px;height:82px;border-radius:25px;display:flex;align-items:center;justify-content:center;
+  font-size:48px!important;line-height:1;margin:0!important;
+  background:linear-gradient(145deg,#2c75d6,#174a91);
+  border:1px solid #70a8f466;box-shadow:0 8px 20px #06132688,inset 0 1px 0 #ffffff35;
+}
+.snake-entry-card b{display:block;color:#f4f7ff;font-size:19px;margin-top:3px;padding:0 8px}
+.snake-entry-card small{display:block;color:#9fc6f2;font-size:14px;margin-top:7px;padding:0 8px}
+.snake-shell{width:100%;max-width:500px;margin:0 auto;padding:6px 0 8px;color:#e8eefb}
+.snake-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.snake-top h2{color:#eaf1ff;margin:0;font-size:19px}
+.snake-back{background:#1b2c47!important;color:#eaf1ff!important;border:1px solid #334969!important}
+.snake-stats{display:flex;justify-content:space-between;color:#aab8cf;font-size:13px;margin:8px 2px}
+#snakeBoard{display:block;width:100%;height:auto;max-width:480px;aspect-ratio:480 / 620;margin:0 auto;background:#101b2e;border-radius:4px;touch-action:none}
+.snake-actions{display:flex;gap:10px;margin-top:12px}
+.snake-actions button{flex:1;border:1px solid #2d5da5;border-radius:12px;background:#1d65c9;color:white;padding:12px;font:bold 15px Tahoma}
+.snake-help{text-align:center;color:#8d9bb2;font-size:12px;margin:10px 0}
+.snake-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000b;z-index:5;text-align:center;padding:20px}
+.snake-overlay-card{background:#111827;border:1px solid #334155;border-radius:16px;padding:22px;width:min(88%,300px)}
+.snake-overlay-card h3{color:#fff;margin:0 0 8px}
+.snake-overlay-card p{color:#aab8cf;font-size:14px;line-height:1.8}
+.snake-overlay-card button{background:#347ee8;color:#fff;border:0;border-radius:12px;padding:12px 24px;font:bold 15px Tahoma}
+.snake-board-wrap{position:relative}
+
+
+
+/* دکمه‌های کوچک و هم‌اندازه در گوشه بالای سمت راست بازی */
+.snake-top{direction:ltr}
+.snake-top h2{direction:rtl}
+.snake-top-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
+.snake-icon-btn{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  padding:0!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;border-radius:11px!important;
+  font: bold 21px/1 Tahoma!important;cursor:pointer;
+  box-shadow:none!important
+}
+.snake-icon-btn.snake-back{background:#1b2c47!important;color:#eaf1ff!important;border:1px solid #334969!important}
+.snake-icon-btn.snake-restart{background:#1d65c9!important;color:#fff!important;border:1px solid #2d5da5!important}
+
+
+/* دنیای بازی: ظاهر بازی دوز */
+.tic-shell{max-width:520px;margin:12px auto;background:#222328;color:#f4f4f6;border-radius:20px;overflow:hidden;padding-bottom:18px}
+.tic-head{display:flex;align-items:center;justify-content:space-between;padding:15px 17px;color:#c9cbd2}
+.tic-head h2{margin:0;color:#f5f5f7;font-size:21px}
+.tic-head button,.tic-action{border:1px solid #505158;background:#292a30;color:#f5f5f7;border-radius:12px;padding:9px 13px;font:inherit;cursor:pointer}
+.tic-score{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.tic-score-box{border:2px solid #505158;border-bottom:5px solid #666970;border-radius:14px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;font-size:25px}
+.tic-score-box.active{border-bottom-color:#18b9ad}
+.tic-score-box strong{font-size:35px;font-weight:500}
+.tic-turn{text-align:center;color:#c9cbd2;padding:16px 8px 19px;font-size:20px}
+.tic-turn b{font-size:27px;margin:0 5px}
+.tic-board-wrap{background:#18b9ad;padding:28px 18px;display:flex;justify-content:center}
+.tic-board{width:min(100%,390px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:7px;background:#079d94}
+.tic-cell{border:0;background:#18b9ad;color:#5e6064;font-size:clamp(64px,18vw,112px);font-family:Arial,sans-serif;font-weight:400;display:flex;align-items:center;justify-content:center;min-width:0;cursor:pointer;padding:0;line-height:1}
+.tic-cell.x{color:#5d6064}.tic-cell.o{color:#fff3d4}.tic-cell:disabled{cursor:default}
+.tic-cell.win{background:#ffffff22;border-radius:10px}
+.tic-controls{display:flex;gap:9px;padding:16px 14px 0}
+.tic-controls button{flex:1;padding:12px 8px;border-radius:12px;border:1px solid #4d5058;background:#303139;color:#fff;font:inherit;cursor:pointer}
+.tic-controls button.primary{background:#18b9ad;color:#123b39;border-color:#18b9ad;font-weight:bold}
+.tic-hint{text-align:center;color:#aeb0b8;font-size:13px;margin:12px 10px 0}
+.tic-tools{display:flex;justify-content:center;align-items:center;gap:22px;padding:15px 12px 2px}
+.tic-tools button{width:58px;height:58px;padding:5px 3px;border:1px solid #505158;border-radius:17px;background:#303139;color:#f5f5f7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-shadow:0 3px 0 #454750}
+.tic-tools button span{font-size:23px;line-height:1.1}
+.tic-tools button small{font-size:9px;color:#c9cbd2;white-space:nowrap}
+.tic-tools button:first-child{border-color:#18b9ad}.tic-tools button:first-child span{color:#18b9ad}
+.tic-tools button:active{transform:translateY(2px);box-shadow:0 1px 0 #454750}
+@media(max-width:360px){.tic-tools{gap:16px}.tic-tools button{width:54px;height:54px}}
+@media(max-width:360px){.tic-board-wrap{padding:18px 12px}.tic-board{gap:5px}}
+.tic-mode-choices{padding:12px 14px 22px;text-align:center}.tic-mode-choices p{color:#c9cbd2;margin:5px 0 16px}.tic-mode-choices button{width:100%;margin:6px 0;padding:16px 12px;border-radius:14px;border:1px solid #505158;background:#303139;color:#fff;font:inherit;font-size:17px}.tic-mode-choices button.primary{background:#18b9ad;color:#123b39;border-color:#18b9ad;font-weight:bold}.tic-play-area[hidden],.tic-mode-choices[hidden]{display:none!important}.tic-mode-change{font-size:13px!important;padding:7px 10px!important}
+
+
+/* بازی نقطه و خط */
+.dots-shell{max-width:520px;margin:12px auto;background:#222328;color:#f4f4f6;border-radius:20px;overflow:hidden;padding-bottom:16px}
+.dots-head{display:flex;align-items:center;justify-content:space-between;padding:15px 17px;color:#c9cbd2}.dots-head h2{margin:0;color:#f5f5f7;font-size:21px}.dots-head button,.dots-mode button{border:1px solid #505158;background:#292a30;color:#f5f5f7;border-radius:12px;padding:9px 13px;font:inherit;cursor:pointer}
+.dots-mode{padding:10px 15px 22px;text-align:center}.dots-mode p{color:#c9cbd2}.dots-mode button{display:block;width:100%;margin:8px 0;padding:14px}.dots-mode button.primary{background:#18b9ad;color:#123b39;border-color:#18b9ad;font-weight:bold}
+.dots-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}.dots-score{border:2px solid #505158;border-bottom:5px solid #666970;border-radius:14px;padding:8px 13px;display:flex;justify-content:space-between;align-items:center}.dots-score.active{border-bottom-color:#18b9ad}.dots-score b{font-size:25px}.dots-turn{text-align:center;color:#c9cbd2;padding:13px 8px;font-size:18px}
+.dots-board-wrap{background:#fff;padding:22px 10px;display:flex;justify-content:center}.dots-board{width:min(100%,390px);aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);touch-action:manipulation}.dots-dot{background:#fff;position:relative;z-index:2;align-self:center;justify-self:center;width:68%;aspect-ratio:1;border-radius:50%;background:#565852}.dots-edge{border:0;background:transparent;padding:0;position:relative;min-width:0;min-height:0;cursor:pointer}.dots-edge:after{content:"";position:absolute;background:transparent;border-radius:20px;inset:30% 0}.dots-edge.h:after{inset:30% 0}.dots-edge.v:after{inset:0 30%}.dots-edge.blue:after{background:#35b5ed}.dots-edge.red:after{background:#ed526b}.dots-edge:focus-visible{outline:2px solid #18b9ad;outline-offset:-2px}.dots-box{background:transparent}.dots-box.blue{background:#35b5ed}.dots-box.red{background:#ed526b}
+.dots-tools{display:flex;justify-content:center;gap:18px;padding:15px 10px 2px}.dots-tools button{width:52px;height:52px;border:1px solid #505158;border-radius:15px;background:#303139;color:#fff;font-size:23px;cursor:pointer}.dots-tools button:first-child{color:#18b9ad;border-color:#18b9ad}.dots-hint{text-align:center;color:#aeb0b8;font-size:12px;margin:12px 14px 0;line-height:1.9}#dotsPlay[hidden],#dotsMode[hidden]{display:none!important}
+
+
+/* بازی دارت */
+.dart-shell{max-width:520px;margin:12px auto;border-radius:20px;overflow:hidden;background:#222328;color:#f5f5f7;padding-bottom:16px}
+.dart-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#222328}.dart-head h2{margin:0;font-size:21px}.dart-head button,.dart-tools button{border:1px solid #505158;background:#303139;color:#fff;border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}
+.dart-mode{padding:10px 15px 20px;text-align:center}.dart-mode p{color:#c9cbd2}.dart-mode button{display:block;width:100%;margin:8px 0;padding:14px;border:1px solid #505158;border-radius:13px;background:#303139;color:#fff;font:inherit}.dart-mode button.primary{background:#18b9ad;color:#123b39;border-color:#18b9ad;font-weight:bold}
+.dart-stage{background:repeating-linear-gradient(90deg,#e58d70 0 42px,#f09b7d 42px 84px);padding:16px 12px 20px;color:#202126}
+.dart-scorebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 12px;max-width:430px}.dart-player{background:#222328;color:#fff;border:3px solid #08090b;border-radius:30px;padding:8px 12px;min-width:105px;text-align:center;box-shadow:0 3px 0 #555}.dart-player.active{outline:3px solid #18b9ad}.dart-player strong{display:block;font-size:27px;color:#28bde9;line-height:1.2}.dart-player small{font-size:11px;color:#d4d5da}
+.dart-board{display:block;width:min(100%,390px);height:auto;margin:0 auto;touch-action:manipulation;cursor:crosshair;filter:drop-shadow(5px 8px 0 #0003)}.dart-status{text-align:center;color:#fff;font-weight:bold;margin:10px 0 0;text-shadow:0 1px 3px #663}.dart-controls{background:#222328;padding:14px 16px;color:#eee}.dart-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#c9cbd2;font-size:14px;margin-bottom:12px}.dart-meta b{color:#18b9ad;font-size:20px}.dart-tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.dart-tools button{width:54px;height:54px;font-size:23px;padding:4px;display:flex;align-items:center;justify-content:center;flex-direction:column}.dart-tools small{font-size:9px;color:#c9cbd2}.dart-tools button:first-child{border-color:#18b9ad;color:#18b9ad}.dart-hint{text-align:center;color:#aeb0b8;font-size:12px;line-height:1.9;margin:12px 12px 0}.dart-aim-panel{max-width:430px;margin:0 auto 14px;padding:13px;border:1px solid #4b4d55;border-radius:15px;background:#2c2d34}.dart-aim-panel label{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#f2f2f5;margin:5px 0}.dart-aim-panel label b{color:#18b9ad}.dart-aim-panel input{width:100%;accent-color:#18b9ad;margin:4px 0 12px;touch-action:pan-y}.dart-throw-btn{width:100%;min-height:48px;border:0;border-radius:13px;background:#18b9ad;color:#123b39;font:inherit;font-weight:bold;font-size:17px;cursor:pointer}.dart-throw-btn:disabled{opacity:.45;cursor:not-allowed}.dart-mode[hidden],.dart-play[hidden]{display:none!important}
+
+
+/* نشانه‌گیری زمان‌بندی‌شده دارت */
+.dart-aim-layout{display:flex;align-items:center;justify-content:center;gap:12px;max-width:430px;margin:12px auto 0}
+.dart-aim-layout .dart-board{width:min(78vw,350px);max-width:350px;margin:0}
+.dart-vtrack{height:min(68vw,280px);min-height:190px;width:24px;border-radius:20px;background:#f7b49c;position:relative;flex:0 0 24px;box-shadow:inset 0 0 0 2px #ffffff35}
+.dart-vmarker{position:absolute;left:3px;width:18px;height:5px;border-radius:5px;background:#fff;top:50%;box-shadow:0 1px 3px #8b5545}
+.dart-htrack{height:20px;width:min(66vw,300px);border-radius:20px;background:#39333b;margin:14px auto 4px;position:relative;box-shadow:inset 0 0 0 2px #ffffff18}
+.dart-hmarker{position:absolute;top:-7px;left:50%;width:5px;height:34px;border-radius:5px;background:#fff;box-shadow:0 1px 4px #222}
+.dart-launch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px auto;max-width:430px}
+.dart-aim-readout{display:flex;gap:5px;align-items:center;flex-wrap:wrap;color:#bfc0c8;font-size:11px}
+.dart-aim-readout b{color:#18b9ad;margin-left:6px}
+.dart-throw-btn{width:76px;height:76px;min-height:76px;flex:0 0 76px;border-radius:50%;border:5px solid #09090b;background:#ff5b61;color:#fff;font-size:15px;box-shadow:0 0 0 4px #ff5b6144,inset 0 0 0 3px #ffb0a7;cursor:pointer}
+.dart-throw-btn:disabled{opacity:.45}
+.dart-aim-panel{display:none}
+</style>
+</head>
+<body>
+<section id="welcomeScreen" class="splash">
+ <div class="splash-card">
+  <img class="splash-logo" src="logo-bacheha.png" alt="لوگوی بچه‌های مسجد؛ دو نوجوان در کنار مسجد">
+  <h1>سلام! به بچه‌های مسجد خوش آمدید </h1>
+  <p>اینجا قراره با هم احکام دینمون رو یاد بگیریم، دانسته‌هامون رو بیشتر کنیم و در مسابقات جذاب شرکت کنیم.</p>
+  <button class="start-btn" onclick="startProgram()">شروع کنیم <span aria-hidden="true">▶</span></button>
+ </div>
+</section>
+<div id="appShell">
+<header><div class="top">
+<span class="badge">🌱 آموزش ویژه کودکان و نوجوانان</span>
+<h1>🕌 احکام بچه‌های مسجد</h1>
+<p>یاد بگیریم، تمرین کنیم و قدم‌به‌قدم پیش برویم.</p>
+</div></header>
+<main>
+
+<section id="home" class="view active">
+
+<div class="path-container">
+
+<button class="path-card boys-card" onclick="openGender('boys')">
+<img src="boys-card-first-design.png" alt="آموزش احکام ویژه پسران">
+</button>
+
+<button class="path-card girls-card" onclick="openGender('girls')">
+<img src="girls-card-first-design.png" alt="آموزش احکام ویژه دختران">
+</button>
+
+<button class="game-world-card" onclick="openGameWorld()" aria-label="ورود به دنیای بازی">
+  <span class="game-world-icon" aria-hidden="true">🎮</span>
+  <span><b>دنیای بازی</b><small>بازی کنیم، امتیاز بگیریم و سرگرم شویم! 🚀</small></span>
+</button>
+
+</div>
+
+</section>
+
+<!-- صفحه اصلی آموزش پسران -->
+<section id="boysHome" class="view">
+
+<button class="back" onclick="goHome()">← بازگشت</button>
+
+<div class="gender-header">
+    <img src="boys_header.png" alt="دنیای پسران مسجد"
+         style="width:100%; max-width:100%; height:auto; display:block; border-radius:20px;">
+
+</div>
+<div class="subject-grid">
+
+<button class="subject-card image-card" onclick="openLesson('prayer')">
+    <img src="boys_namaz.png" alt="آموزش نماز">
+    <b>آموزش نماز</b>
+    <small>شروع یادگیری ←</small>
+</button>
+
+<div class="subject-card image-card disabled">
+    <img src="boys_wuzu.png" alt="آموزش وضو">
+    <b>آموزش وضو</b>
+    <small>به‌زودی</small>
+</div>
+
+<div class="subject-card image-card disabled">
+    <img src="boys_tayammum.png" alt="آموزش تیمم">
+    <b>آموزش تیمم</b>
+    <small>به‌زودی</small>
+</div>
+
+<div class="subject-card image-card disabled">
+    <img src="boys_rooze.png" alt="آموزش روزه">
+    <b>آموزش روزه</b>
+    <small>به‌زودی</small>
+</div>
+
+<button class="subject-card image-card" onclick="openRecord()">
+    <img src="record.png" alt="سوابق و امتیازات">
+    <b>سوابق و امتیازات</b>
+    <small>مشاهده پیشرفت ←</small>
+</button>
+
+
+</div>
+</section>
+
+
+<!-- صفحه اصلی آموزش دختران -->
+<section id="girlsHome" class="view">
+
+<button class="back" onclick="goHome()">← بازگشت</button>
+
+<div class="gender-header">
+    <img src="girls_header.png" alt="دنیای دختران مسجد"
+         style="width:100%; max-width:100%; height:auto; display:block; border-radius:20px;">
+</div>
+
+<div class="subject-grid">
+
+<button class="subject-card image-card" onclick="openLesson('prayer')">
+    <img src="girls_namaz.png" alt="آموزش نماز">
+    <b>آموزش نماز</b>
+    <small>شروع یادگیری ←</small>
+</button>
+
+<div class="subject-card image-card disabled">
+    <img src="girls_wuzu.png" alt="آموزش وضو">
+    <b>آموزش وضو</b>
+    <small>به‌زودی</small>
+</div>
+
+<div class="subject-card image-card disabled">
+    <img src="girls_tayammum.png" alt="آموزش تیمم">
+    <b>آموزش تیمم</b>
+    <small>به‌زودی</small>
+</div>
+
+<div class="subject-card image-card disabled">
+    <img src="girls_rooze.png" alt="آموزش روزه">
+    <b>آموزش روزه</b>
+    <small>به‌زودی</small>
+</div>
+
+<button class="subject-card image-card" onclick="openRecord()">
+    <img src="record.png" alt="سوابق و امتیازات">
+    <b>سوابق و امتیازات</b>
+    <small>مشاهده پیشرفت ←</small>
+</button>
+
+
+</div>
+</section>
+
+<section id="lessonView" class="view"><button class="back" onclick="goHome()">← بازگشت به صفحه آموزش</button>
+
+  <div class="lesson-header">
+    <div class="lesson-icon">📖</div>
+    <h1>آموزش نماز</h1>
+    <p>قدم‌به‌قدم نماز را یاد بگیریم 🌱</p>
+  </div>  <article class="lesson" id="lessonContent"></article></section>
+
+<section id="quizView" class="view">
+<button class="back" onclick="goHome()">← بازگشت</button>
+<div class="quizbox">
+<h2>🎯 آزمون احکام نماز</h2>
+<p class="muted">گزینهٔ درست را انتخاب کن. در پایان نتیجه‌ات نمایش داده می‌شود.</p>
+<div id="quizArea"></div>
+<div id="quizFeedback" class="feedback"></div>
+<button class="btn hidden" id="nextQuestion" onclick="nextQ()">سؤال بعدی</button>
+<button class="btn hidden" id="finishQuiz" onclick="finishQ()">دیدن نتیجه</button>
+</div>
+</section>
+
+<section id="recordView" class="view">
+<button class="back" onclick="goHome()">← بازگشت</button>
+<div class="card">
+<h2>🏆 کارنامه من</h2>
+<p>درس‌های تکمیل‌شده: <b id="recordDone">۰</b></p>
+<p>پاسخ‌های صحیح: <b id="recordScore">۰</b></p>
+<p>نشان‌ها: <span id="badges">هنوز نشانی دریافت نکرده‌ای؛ ادامه بده! 🌱</span></p>
+<button class="btn secondary" onclick="resetProgress()">پاک‌کردن پیشرفت این دستگاه</button>
+<p class="muted">پیشرفت فعلاً فقط روی همین دستگاه ذخیره می‌شود و حساب کاربری یا رتبه‌بندی گروهی ندارد.</p>
+</div>
+</section>
+
+<section id="gameWorldView" class="view">
+  <button class="back" onclick="goHome()">← بازگشت به صفحه اصلی</button>
+  <div style="margin:12px 0 20px;padding:26px 20px;border-radius:24px;color:#fff;text-align:center;background:radial-gradient(circle at 15% 20%,#42d6b1 0,transparent 28%),linear-gradient(135deg,#102744,#176b70 58%,#159078);">
+    <div style="font-size:54px;line-height:1.4">🎮 🕹️ 🌟</div>
+    <h2 style="margin:4px 0 8px;font-size:27px">دنیای بازی</h2>
+    <p style="margin:0;color:#e0fff6;line-height:2">اینجا وقت ماجراجویی و سرگرمیه!<br>بازی مورد علاقه‌ات رو انتخاب کن.</p>
+  </div>
+  <div class="subject-grid">
+    <button class="subject-card" onclick="openDinoGame()" style="background:linear-gradient(145deg,#172b49,#203f69);color:#fff;border-color:#315783;">
+      <span style="font-size:42px">🐍</span><b>بازی مار</b><small style="color:#c6ddff">خوراکی‌ها رو جمع کن و رکورد بزن!</small>
+    </button>
+    <button class="subject-card" onclick="openTicGame()" style="background:linear-gradient(145deg,#222328,#30343b);color:#fff;border-color:#18b9ad;">
+      <span style="font-size:42px;color:#18b9ad;font-weight:bold">⭕ ×</span><b>بازی دوز</b><small style="color:#c9d5d4">سه‌تا پشت سر هم بچین و برنده شو!</small>
+    </button>
+    <button class="subject-card" onclick="openDotsGame()" style="background:linear-gradient(145deg,#222328,#30343b);color:#fff;border-color:#18b9ad;">
+      <span style="font-size:42px">🔵🔴</span><b>نقطه و خط</b><small style="color:#c9d5d4">خط بکش و خانه‌ها را تصاحب کن!</small>
+    </button>
+    <button class="subject-card" onclick="openDartGame()" style="background:linear-gradient(145deg,#222328,#30343b);color:#fff;border-color:#ed526b;">
+      <span style="font-size:42px">🎯</span><b>بازی دارت</b><small style="color:#c9d5d4">هدف‌گیری کن و امتیاز بگیر!</small>
+    </button>
+  </div>
+</section>
+
+
+<section id="ticGameView" class="view">
+  <div class="tic-shell">
+    <div class="tic-head"><button type="button" onclick="closeTicGame()">↩ بازگشت</button><h2>بازی دوز</h2><span>🎮</span></div>
+    <div id="ticModeChoices" class="tic-mode-choices">
+      <p>چطور دوست داری بازی کنی؟</p>
+      <button class="primary" type="button" onclick="ticSetMode('cpu')">🤖 بازی یک‌نفره با رایانه</button>
+      <button type="button" onclick="ticSetMode('two')">👥 بازی دونفره</button>
+    </div>
+    <div id="ticPlayArea" class="tic-play-area" hidden>
+    <div class="tic-score">
+      <div id="ticXBox" class="tic-score-box active"><strong id="ticXScore">۰</strong><span>×</span></div>
+      <div id="ticOBox" class="tic-score-box"><strong id="ticOScore">۰</strong><span>○</span></div>
+    </div>
+    <div class="tic-turn" aria-live="polite" id="ticTurn">نوبت <b style="color:#fff">×</b></div>
+    <div class="tic-board-wrap"><div class="tic-board" id="ticBoard" role="group" aria-label="صفحه بازی دوز">
+      <button class="tic-cell" aria-label="خانه ۱" data-i="0"></button><button class="tic-cell" aria-label="خانه ۲" data-i="1"></button><button class="tic-cell" aria-label="خانه ۳" data-i="2"></button>
+      <button class="tic-cell" aria-label="خانه ۴" data-i="3"></button><button class="tic-cell" aria-label="خانه ۵" data-i="4"></button><button class="tic-cell" aria-label="خانه ۶" data-i="5"></button>
+      <button class="tic-cell" aria-label="خانه ۷" data-i="6"></button><button class="tic-cell" aria-label="خانه ۸" data-i="7"></button><button class="tic-cell" aria-label="خانه ۹" data-i="8"></button>
+    </div></div>
+    <div class="tic-tools" aria-label="ابزارهای بازی">
+      <button type="button" onclick="ticNewRound()" title="دور جدید" aria-label="شروع دور جدید"><span>↻</span><small>دور جدید</small></button>
+      <button type="button" onclick="ticResetScores()" title="صفر کردن امتیازها" aria-label="صفر کردن امتیازها"><span>🏆</span><small>صفر امتیاز</small></button>
+      <button type="button" onclick="ticChooseMode()" title="تغییر نوع بازی" aria-label="تغییر نوع بازی"><span>🎮</span><small>نوع بازی</small></button>
+    </div>
+    <p class="tic-hint" id="ticHint">× شما هستید و رایانه با ○ بازی می‌کند.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="dotsGameView" class="view">
+ <div class="dots-shell">
+  <div class="dots-head"><button type="button" onclick="closeDotsGame()" aria-label="بازگشت">↩ بازگشت</button><h2>نقطه و خط</h2><span>🎮</span></div>
+  <div id="dotsMode" class="dots-mode"><p>چطور دوست داری بازی کنی؟</p><button class="primary" onclick="dotsSetMode('cpu')">🤖 یک‌نفره با رایانه</button><button onclick="dotsSetMode('two')">👥 دونفره</button></div>
+  <div id="dotsPlay" hidden>
+   <div class="dots-scores"><div id="dotsBlueBox" class="dots-score active"><span>🔵 آبی</span><b id="dotsBlueScore">۰</b></div><div id="dotsRedBox" class="dots-score"><span>🔴 قرمز</span><b id="dotsRedScore">۰</b></div></div>
+   <div class="dots-turn" id="dotsTurn" aria-live="polite">نوبت آبی 🔵</div>
+   <div class="dots-board-wrap"><div id="dotsBoard" class="dots-board" aria-label="صفحه نقطه و خط"></div></div>
+   <div class="dots-tools"><button onclick="dotsNewRound()" title="دور جدید" aria-label="دور جدید">↻</button><button onclick="dotsResetScores()" title="صفر کردن امتیازها" aria-label="صفر کردن امتیازها">🏆</button><button onclick="dotsChooseMode()" title="تغییر نوع بازی" aria-label="تغییر نوع بازی">🎮</button></div>
+   <p class="dots-hint">هر خطی که یک مربع را کامل کند، آن مربع به نام شما ثبت می‌شود و یک نوبت دیگر بازی می‌کنید.</p>
+  </div>
+ </div>
+</section>
+
+
+<section id="dartGameView" class="view">
+ <div class="dart-shell">
+  <div class="dart-head"><button type="button" onclick="closeDartGame()">↩ بازگشت</button><h2>بازی دارت</h2><span>🎯</span></div>
+  <div id="dartMode" class="dart-mode"><p>چطور دوست داری بازی کنی؟</p><button class="primary" type="button" onclick="dartSetMode('cpu')">🤖 یک‌نفره با رایانه</button><button type="button" onclick="dartSetMode('two')">👥 دونفره</button></div>
+  <div id="dartPlay" class="dart-play" hidden>
+   <div class="dart-stage">
+    <div class="dart-scorebar"><div id="dartP1" class="dart-player active"><strong id="dartS1">۳۰۱</strong><small>بازیکن آبی</small></div><span style="font-weight:bold;color:#222328">VS</span><div id="dartP2" class="dart-player"><strong id="dartS2" style="color:#ff6470">۳۰۱</strong><small id="dartP2Name">بازیکن قرمز</small></div></div>
+    <div class="dart-aim-layout">
+     <div class="dart-vtrack" aria-label="نشانه‌گیری عمودی"><span class="dart-vmarker" id="dartVmarker"></span></div>
+     <svg id="dartTarget" class="dart-board" viewBox="0 0 400 400" role="img" aria-label="تخته دارت؛ با زمان‌بندی دو نشانگر، دارت را پرتاب کن"></svg>
+    </div>
+    <div class="dart-htrack" aria-label="نشانه‌گیری افقی"><span class="dart-hmarker" id="dartHmarker"></span></div>
+    <div id="dartStatus" class="dart-status" aria-live="polite">نشانه را تنظیم کن و دکمه پرتاب را بزن.</div>
+   </div>
+   <div class="dart-controls">
+    <div class="dart-launch-row">
+     <div class="dart-aim-readout"><span>↕ ارتفاع</span><b id="dartPowerVal">—</b><span>↔ جهت</span><b id="dartAimXVal">—</b></div>
+     <button id="dartThrowBtn" class="dart-throw-btn" type="button" aria-label="تأیید ارتفاع">↕ ثبت ارتفاع</button>
+    </div>
+    <div class="dart-meta"><span>پرتاب‌های این نوبت: <b id="dartThrows">۰ / ۳</b></span><span>آخرین امتیاز: <b id="dartLast">—</b></span></div>
+    <div class="dart-tools"><button type="button" onclick="dartNewRound()" title="دور جدید" aria-label="دور جدید">↻<small>دور جدید</small></button><button type="button" onclick="dartResetScores()" title="شروع از ۳۰۱" aria-label="شروع از ۳۰۱">🏆<small>شروع مجدد</small></button><button type="button" onclick="dartChooseMode()" title="تغییر نوع بازی" aria-label="تغییر نوع بازی">🎮<small>نوع بازی</small></button></div>
+    <p class="dart-hint">اول نشانگر ارتفاع را در نوار عمودی تنظیم و «ثبت ارتفاع» را بزن؛ سپس جهت را در نوار افقی تنظیم و «ثبت جهت و پرتاب» را بزن. دارت به‌صورت تصویری به سمت هدف پرتاب می‌شود. هر بازیکن در هر نوبت سه دارت پرتاب می‌کند. باید امتیاز را دقیقاً به صفر برسانی؛ اگر از صفر رد شوی، نوبتت باطل می‌شود.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="dinoGameView" class="view" style="background:#101b2e;color:#eaf1ff;min-height:0;height:auto;padding:12px;border-radius:16px">
+  <div class="snake-shell">
+    <div class="snake-top"><h2>بازی مار</h2><div class="snake-top-actions"><button type="button" class="snake-icon-btn snake-back" onclick="closeDinoGame()" aria-label="بازگشت" title="بازگشت">↩</button><button type="button" class="snake-icon-btn snake-restart" onclick="startDino()" aria-label="شروع مجدد" title="شروع مجدد">↻</button></div></div>
+    <div class="snake-stats"><span>امتیاز: <b id="snakeScore">۰</b></span><span>رکورد: <b id="snakeBest">۰</b></span></div>
+    <div class="snake-board-wrap">
+      <canvas id="snakeBoard" width="480" height="620" aria-label="صفحه بازی مار"></canvas>
+      <div id="snakeOverlay" class="snake-overlay"><div class="snake-overlay-card"><h3 id="snakeOverlayTitle">بازی مار</h3><p id="snakeOverlayText">با کشیدن انگشت روی صفحه مسیر مار را عوض کن؛ خوراکی آبی را بگیر و از علامت × دوری کن!</p><button id="snakeStart" onclick="startDino()">شروع بازی</button></div></div>
+    </div>
+    
+  </div>
+</section>
+
+</main>
+
+</div>
+
+<script>
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let emptyProgress = () => ({done:[], score:0});
+
+let allProgress = JSON.parse(
+    localStorage.getItem('ahkamProgressByGender') || 'null'
+);
+
+if (!allProgress) {
+    let oldProgress = JSON.parse(
+        localStorage.getItem('ahkamProgress') || '{"done":[],"score":0}'
+    );
+
+    allProgress = {
+        boys: oldProgress,
+        girls: emptyProgress()
+    };
+}
+
+let state = allProgress.boys;
+const lessons={
+ prayer:{title:'آشنایی با نماز 🕌',body:`<p>نمازهای روزانه از رکعت‌های مشخصی تشکیل شده‌اند. هر رکعت بخش‌هایی مانند قیام، رکوع و دو سجده دارد.</p><ul class="steps"><li>نماز صبح: دو رکعت</li><li>نماز ظهر: چهار رکعت</li><li>نماز عصر: چهار رکعت</li><li>نماز مغرب: سه رکعت</li><li>نماز عشا: چهار رکعت</li></ul><div class="note">برای یادگیری درستِ ترتیب و شرایط نماز، آموزش مربی و متن رساله را هم دنبال کن.</div>`},
+ recitation:{title:'قرائت در رکعت‌های نماز 📖',body:`<p><b>رکعت اول و دوم:</b> در نمازهای واجب روزانه، پس از حمد باید بنابر احتیاط واجب یک سورهٔ کامل خوانده شود.</p><p><b>رکعت سوم و چهارم:</b> نمازگزار می‌تواند سورهٔ حمد یا تسبیحات اربعه را بخواند. دربارهٔ تعداد و جزئیات، طبق رساله عمل شود.</p><div class="note">نکته: خواندن چند آیه به‌جای یک سورهٔ کامل، در رکعت اول و دوم کافی نیست؛ این حکم در منبع رسمیِ استفتائات توضیح داده شده است.</div>`},
+ wudu:{title:'ترتیب وضو 💧',body:`<p>وضو را باید به ترتیب زیر انجام داد:</p><ol class="steps"><li>شستن صورت از بالای پیشانی، محل رویش مو، تا چانه.</li><li>شستن دست راست از آرنج تا نوک انگشتان.</li><li>شستن دست چپ از آرنج تا نوک انگشتان.</li><li>مسح قسمت جلوی سر با رطوبت باقی‌مانده از وضو.</li><li>مسح روی پاها از سر انگشتان تا برآمدگی روی پا.</li></ol><div class="note">این توضیح، ترتیب کلی وضوست. شرایط و جزئیات هر مرحله را از رساله آموزشی یاد بگیر.</div>`}
+};
+function save(){
+    allProgress[currentGender] = state;
+    localStorage.setItem(
+        'ahkamProgressByGender',
+        JSON.stringify(allProgress)
+    );
+    updateStats();
+}
+function updateStats(){
+ const d=state.done.length, total=3, p=Math.round(d/total*100);
+ document.getElementById('doneCount').textContent=fa(d);
+ document.getElementById('scoreCount').textContent=fa(state.score);
+ document.getElementById('percentCount').textContent=fa(p)+'٪';
+ document.getElementById('mainProgress').style.width=p+'%';
+ document.getElementById('progressText').textContent=d===0?'برای شروع، یک درس را انتخاب کن.':`تا اینجا ${fa(d)} درس از ${fa(total)} درس را کامل کرده‌ای.`;
+}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function goHome(){show('home');updateStats()}
+function startProgram(){document.getElementById('welcomeScreen').style.display='none';document.getElementById('appShell').style.display='block';goHome()}
+    let currentGender = 'boys';
+
+function openGender(gender) {
+    currentGender = gender;
+    state = allProgress[currentGender];
+
+    if (gender === 'boys') {
+        show('boysHome');
+    } else if (gender === 'girls') {
+        show('girlsHome');
+    }
+}
+function openRecord() {
+    document.getElementById('recordDone').textContent = fa(state.done.length);
+    document.getElementById('recordScore').textContent = fa(state.score);
+
+    let badges = state.done.length >= 3
+        ? '🏆 آفرین! همه درس‌ها را تکمیل کردی.'
+        : '🌱 به یادگیری ادامه بده!';
+
+    document.getElementById('badges').textContent = badges;
+
+    show('recordView');
+}
+
+function openLesson(key) {
+    show('lessonView');
+
+    if (key === 'prayer') {
+        showPrayerMenu();
+        return;
+    }
+
+    const l = lessons[key];
+
+    document.getElementById('lessonContent').innerHTML =
+        `<h2>${l.title}</h2>${l.body}
+        <button class="btn" onclick="completeLesson('${key}')">
+        درس را یاد گرفتم ✓</button>`;
+}
+
+function showPrayerMenu() {
+    document.getElementById('lessonContent').innerHTML = `
+        <h2>🕌 بخش‌های آموزش نماز</h2>
+        <p>یکی از قسمت‌های نماز را انتخاب کن:</p>
+
+        <div class="subject-grid">
+            <button class="subject-card" onclick="openPrayerPart('niyat')">
+                <b>نیت و تکبیرةالاحرام</b>
+                <small>شروع نماز</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('ghiyam')">
+                <b>قیام و قرائت</b>
+                <small>حمد و سوره</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('rokou')">
+                <b>رکوع</b>
+                <small>آموزش رکوع</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('sajdeh')">
+                <b>سجده</b>
+                <small>آموزش سجده</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('tashahhod')">
+                <b>تشهد</b>
+                <small>آموزش تشهد</small>
+            </button>
+
+            <button class="subject-card" onclick="openPrayerPart('salam')">
+                <b>سلام</b>
+                <small>پایان نماز</small>
+            </button>
+        </div>
+    `;
+}
+
+
+let prayerCardIndex = 0;
+let activePrayerPart = 'niyat';
+
+const niyatCards = [
+    {
+        title: 'نیت نماز یعنی چه؟',
+        body: `
+            <p>اولین کاری که برای شروع نماز باید انجام بدهیم، نیت است.</p>
+            <div class="note">
+                نیت یعنی انسان بداند چه نمازی می‌خواهد بخواند و آن را برای رضایت خداوند به‌جا آورد.
+            </div>
+            <p><b>مثال:</b></p>
+            <p>«چهار رکعت نماز ظهر می‌خوانم، قربتاً الی‌الله»</p>
+        `
+    },
+    {
+        title: 'آیا نیت باید به زبان گفته شود؟',
+        body: `
+            <p>خیر، لازم نیست نیت را به زبان بیاوریم یا حتماً آن را بر زبان جاری کنیم.</p>
+            <div class="note">
+                همین که بدانی چه نمازی می‌خوانی و برای خدا نماز را شروع کنی، کافی است.
+            </div>
+        `
+    },
+    {
+        title: 'آیا باید نوع نماز را مشخص کنیم؟',
+        body: `
+            <p>بله، باید بدانی کدام نماز را می‌خوانی؛ مثل صبح، ظهر، عصر، مغرب یا عشا.</p>
+            <div class="note">
+                لازم نیست حتماً نام نماز را بر زبان بیاوری؛ همین که در نیت خود آن را مشخص کرده باشی کافی است.
+            </div>
+        `
+    },
+    {
+        title: 'تکبیرةالاحرام چیست؟',
+        body: `
+            <p>تکبیرةالاحرام یکی از واجبات رکنی نماز است که با گفتن آن انسان وارد نماز می‌شود.</p>
+            <div class="note">
+                در ابتدای نماز واجب است بگوییم:
+                <h2 style="text-align:center;direction:rtl">اللّٰهُ أَکْبَر</h2>
+                یعنی خداوند بزرگ است.
+            </div>
+        `
+    },
+    {
+        title: 'احکام تکبیرةالاحرام',
+        body: `
+            <ul class="steps">
+                <li>گفتن تکبیرةالاحرام در اول نماز واجب است و اگر گفته نشود، نماز باطل است؛ چه عمداً و چه سهواً.</li>
+                <li>باید به زبان عربی و با تلفظ درست ادا شود.</li>
+                <li>هنگام گفتن تکبیرةالاحرام بدن باید بی‌حرکت و آرام باشد.</li>
+                <li>نباید آن را عمداً دوبار گفت. اگر نمازگزار پس از گفتن صحیح تکبیرةالاحرام، عمداً دوباره به قصد تکبیرةالاحرام بگوید، نمازش باطل می‌شود.</li>
+            </ul>
+        `
+    },
+    {
+        title: 'اگر تکبیرةالاحرام را فراموش کنیم چه می‌شود؟',
+        body: `
+            <p>اگر کسی بدون گفتن تکبیرةالاحرام وارد نماز شود، نمازش صحیح نیست.</p>
+            <div class="note">
+                باید نماز را با تکبیرةالاحرام صحیح آغاز کند.
+            </div>
+        `
+    }
+];
+
+function openPrayerPart(part) {
+    prayerCardIndex = 0;
+
+    if (part === 'niyat') {
+        renderPrayerCard();
+    } else {
+        document.getElementById('lessonContent').innerHTML = `
+            <h2>این بخش به‌زودی آماده می‌شود</h2>
+            <p>آموزش این قسمت در حال آماده‌سازی است.</p>
+            <button class="btn" onclick="showPrayerMenu()">
+                بازگشت به بخش‌های نماز
+            </button>
+        `;
+    }
+
+    show('lessonView');
+}
+
+function renderPrayerCard() {
+    const card = niyatCards[prayerCardIndex];
+
+    document.getElementById('lessonContent').innerHTML = `
+        <div class="note" style="text-align:center">
+            درس اول: نیت و تکبیرةالاحرام
+        </div>
+
+        <p style="text-align:center;color:#176b58;font-weight:bold">
+            کارت ${fa(prayerCardIndex + 1)} از ${fa(niyatCards.length)}
+        </p>
+
+        <div class="lesson-card">
+            <h2>${card.title}</h2>
+            ${card.body}
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:22px">
+            <button class="btn" style="flex:1"
+                onclick="changePrayerCard(-1)"
+                ${prayerCardIndex === 0 ? 'disabled' : ''}>
+                قبلی
+            </button>
+
+            <button class="btn" style="flex:1"
+                onclick="changePrayerCard(1)">
+                ${prayerCardIndex === niyatCards.length - 1 ? 'رفتن به آزمون' : 'بعدی'}
+            </button>
+        </div>
+
+        <button class="back" style="margin-top:18px"
+            onclick="showPrayerMenu()">
+            بازگشت به بخش‌های نماز
+        </button>
+    `;
+}
+
+function changePrayerCard(direction) {
+    const nextIndex = prayerCardIndex + direction;
+
+    if (nextIndex < 0) return;
+
+    if (nextIndex >= niyatCards.length) {
+        showPrayerQuiz();
+        return;
+    }
+
+    prayerCardIndex = nextIndex;
+    renderPrayerCard();
+}
+
+let prayerQuizIndex = 0;
+let prayerQuizScore = 0;
+
+const prayerQuizQuestions = [
+    {
+        q: 'نیت نماز یعنی چه؟',
+        o: ['بلند گفتن نام نماز', 'قصد انجام نماز برای رضایت خدا', 'گرفتن وضو'],
+        a: 1,
+        e: 'نیت یعنی بدانیم چه نمازی می‌خوانیم و آن را برای خدا انجام دهیم.'
+    },
+    {
+        q: 'آیا لازم است نیت نماز را به زبان بگوییم؟',
+        o: ['بله، همیشه', 'خیر، لازم نیست', 'فقط در نماز صبح'],
+        a: 1,
+        e: 'همین که قصد و نوع نماز مشخص باشد، گفتن آن با زبان لازم نیست.'
+    },
+    {
+        q: 'تکبیرةالاحرام چیست؟',
+        o: ['گفتن الله اکبر در آغاز نماز', 'خواندن سوره حمد', 'ذکر رکوع'],
+        a: 0,
+        e: 'با گفتن الله اکبر در آغاز نماز، نمازگزار وارد نماز می‌شود.'
+    },
+    {
+        q: 'تکبیرةالاحرام باید چگونه گفته شود؟',
+        o: ['به هر زبانی', 'به زبان عربی و با تلفظ صحیح', 'فقط در دل'],
+        a: 1,
+        e: 'تکبیرةالاحرام باید به زبان عربی و با تلفظ صحیح ادا شود.'
+    },
+    {
+        q: 'هنگام گفتن تکبیرةالاحرام بدن باید چگونه باشد؟',
+        o: ['در حال حرکت', 'بی‌حرکت و آرام', 'در حال راه رفتن'],
+        a: 1,
+        e: 'هنگام گفتن تکبیرةالاحرام، بدن باید آرام و بی‌حرکت باشد.'
+    }
+];
+
+function showPrayerQuiz() {
+    prayerQuizIndex = 0;
+    prayerQuizScore = 0;
+    renderPrayerQuestion();
+}
+
+function renderPrayerQuestion() {
+    const q = prayerQuizQuestions[prayerQuizIndex];
+    const progress = ((prayerQuizIndex + 1) / prayerQuizQuestions.length) * 100;
+
+    document.getElementById('lessonContent').innerHTML = `
+        <div class="quiz-header">
+            <h2>آزمون نیت و تکبیرةالاحرام 🕌</h2>
+            <p>ببین چقدر از درس رو یاد گرفتی!</p>
+
+            <div class="quiz-progress">
+                <div class="quiz-progress-fill" style="width:${progress}%"></div>
+            </div>
+
+            <small>
+                سؤال ${fa(prayerQuizIndex + 1)}
+                از ${fa(prayerQuizQuestions.length)}
+            </small>
+        </div>
+
+        <div class="quiz-question-card">
+            <div class="quiz-number">${fa(prayerQuizIndex + 1)}</div>
+
+            <h3>${q.q}</h3>
+
+            ${q.o.map((option, i) => `
+                <button class="quiz-option"
+                    onclick="answerPrayerQuestion(${i})">
+                    ${fa(i + 1)} ـ ${option}
+                </button>
+            `).join('')}
+        </div>
+
+        <div id="prayerQuizFeedback"></div>
+    `;
+}
+
+function answerPrayerQuestion(choice) {
+    const q = prayerQuizQuestions[prayerQuizIndex];
+
+    if (document.getElementById('prayerQuizFeedback').dataset.answered) return;
+
+    const correct = choice === q.a;
+
+    if (correct) prayerQuizScore++;
+
+    document.getElementById('prayerQuizFeedback').dataset.answered = 'true';
+
+    const options = document.querySelectorAll('.quiz-option');
+
+    options.forEach((btn, i) => {
+        btn.disabled = true;
+
+        if (i === q.a) {
+            btn.style.background = '#e2f8eb';
+            btn.style.borderColor = '#20a464';
+            btn.style.color = '#146b42';
+        } else if (i === choice && !correct) {
+            btn.style.background = '#fff0f0';
+            btn.style.borderColor = '#e05252';
+            btn.style.color = '#b52d2d';
+        }
+    });
+
+    document.getElementById('prayerQuizFeedback').innerHTML = `
+        <div class="quiz-feedback"
+             style="background:${correct ? '#e7f8ed' : '#fff1f0'};
+                    border:1px solid ${correct ? '#a8e3bd' : '#f3c0bd'};">
+
+            <b style="color:${correct ? '#16834b' : '#c0392b'}">
+                ${correct ? 'آفرین! پاسخ درست بود 🌟' : 'این پاسخ درست نبود!'}
+            </b>
+
+            <p>${q.e}</p>
+        </div>
+
+        <button class="btn" onclick="nextPrayerQuestion()">
+            ${prayerQuizIndex === prayerQuizQuestions.length - 1
+                ? 'مشاهده نتیجه 🎉'
+                : 'سؤال بعدی ←'}
+        </button>
+    `;
+}
+
+function nextPrayerQuestion() {
+    prayerQuizIndex++;
+
+    if (prayerQuizIndex >= prayerQuizQuestions.length) {
+        showPrayerQuizResult();
+    } else {
+        renderPrayerQuestion();
+    }
+}
+
+function showPrayerQuizResult() {
+    document.getElementById('lessonContent').innerHTML = `
+        <h2>نتیجه آزمون 🎉</h2>
+        <div class="lesson-card" style="text-align:center">
+            <h1 style="color:#176b58">
+                ${fa(prayerQuizScore)} از ${fa(prayerQuizQuestions.length)}
+            </h1>
+            <p>تعداد پاسخ‌های صحیح شما</p>
+        </div>
+
+        <button class="btn" onclick="showPrayerQuiz()">تلاش دوباره</button>
+        <button class="back" onclick="showPrayerMenu()">بازگشت به بخش‌های نماز</button>
+    `;
+}
+function completeLesson(key){if(!state.done.includes(key)){state.done.push(key);save()}goHome()}
+let questions=[
+ {q:'در رکعت اول و دوم نمازهای واجب روزانه، پس از حمد چه باید خواند؟',o:['یک سورهٔ کامل، بنابر احتیاط واجب','فقط یک آیه','تسبیحات اربعه'],a:0,e:'پس از حمد، بنابر احتیاط واجب یک سورهٔ کامل خوانده می‌شود.'},
+ {q:'در رکعت سوم و چهارم نماز، کدام گزینه درست است؟',o:['فقط سورهٔ توحید','حمد یا تسبیحات اربعه','هیچ ذکری لازم نیست'],a:1,e:'در رکعت سوم و چهارم، حمد یا تسبیحات اربعه خوانده می‌شود.'},
+ {q:'در وضو، پس از شستن صورت چه عضوی شسته می‌شود؟',o:['دست راست','پای چپ','سر'],a:0,e:'پس از صورت، دست راست و سپس دست چپ شسته می‌شود.'},
+ {q:'مسح سر با چه چیزی انجام می‌شود؟',o:['آب تازه از ظرف','رطوبت باقی‌مانده از وضو','دستمال خشک'],a:1,e:'مسح با رطوبت باقی‌مانده از آب وضو انجام می‌شود.'},
+ {q:'کدام گزینه ترتیب درست وضو را نشان می‌دهد؟',o:['صورت، دست راست، دست چپ، مسح سر، مسح پاها','دست‌ها، صورت، پاها، سر','صورت، پاها، دست‌ها، سر'],a:0,e:'ترتیب کلی وضو همین است: صورت، دست راست، دست چپ، مسح سر و مسح پاها.'}
+];
+let qi=0,correct=0,answered=false;
+function startQuiz(){qi=0;correct=0;show('quizView');renderQ()}
+function renderQ(){
+ answered=false;let q=questions[qi];
+ document.getElementById('quizArea').innerHTML=`<div class="muted">سؤال ${fa(qi+1)} از ${fa(questions.length)}</div><div class="question">${q.q}</div>`+q.o.map((x,i)=>`<button class="option" onclick="answerQ(${i})">${'الفبج'[i]}) ${x}</button>`).join('');
+ document.getElementById('quizFeedback').className='feedback';document.getElementById('nextQuestion').classList.add('hidden');document.getElementById('finishQuiz').classList.add('hidden');
+}
+function answerQ(i){
+ if(answered)return;answered=true;let q=questions[qi],opts=document.querySelectorAll('.option');
+ opts[i].classList.add(i===q.a?'correct':'wrong');opts[q.a].classList.add('correct');
+ if(i===q.a)correct++;
+ let f=document.getElementById('quizFeedback');f.textContent=(i===q.a?'آفرین! پاسخ درست بود. 🌟 ':'این گزینه درست نبود. ') + q.e;f.className='feedback show';
+ if(qi<questions.length-1)document.getElementById('nextQuestion').classList.remove('hidden');else document.getElementById('finishQuiz').classList.remove('hidden');
+}
+function nextQ(){qi++;renderQ()}
+function finishQ(){state.score+=correct;save();document.getElementById('quizArea').innerHTML=`<h3>نتیجه آزمون 🌟</h3><p>از ${fa(questions.length)} سؤال، به ${fa(correct)} سؤال پاسخ درست دادی.</p><p>${correct===questions.length?'عالی بود! همه پاسخ‌ها درست بود. 🏆':'آفرین به تلاشت؛ درس‌ها را دوباره مرور کن و باز هم امتحان بده.'}</p>`;document.getElementById('quizFeedback').className='feedback';document.getElementById('finishQuiz').classList.add('hidden')}
+function showRecord(){document.getElementById('recordDone').textContent=fa(state.done.length);document.getElementById('recordScore').textContent=fa(state.score);let b=[];if(state.done.length>=1)b.push('🌱 شروع‌کننده');if(state.done.length>=3)b.push('📚 یادگیرنده');if(state.score>=5)b.push('⭐ تلاشگر آزمون');document.getElementById('badges').textContent=b.join('  ')||'هنوز نشانی دریافت نکرده‌ای؛ ادامه بده! 🌱';show('recordView')}
+function resetProgress(){if(confirm('پیشرفت ذخیره‌شده روی این دستگاه پاک شود؟')){state={done:[],score:0};save();showRecord()}}
+updateStats();
+</script>
+
+<script>
+(() => {
+ const canvas=document.getElementById('snakeBoard'),ctx=canvas.getContext('2d');
+ const cols=12,rows=16,cell=40,FOOD_LIFETIME=3000; let snake=[],food={x:1,y:12,expiresAt:0},badFood={x:8,y:4,expiresAt:0},dir={x:1,y:0},nextDir={x:1,y:0},timer=null,score=0,best=Number(localStorage.getItem('snakeBest')||0),playing=false,gender='boys';
+ const fa=n=>Number(n).toLocaleString('fa-IR');
+ const overlay=document.getElementById('snakeOverlay');
+ function draw(){
+  ctx.fillStyle='#101b2e';ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){ctx.beginPath();ctx.fillStyle='#17191d';ctx.arc(x*cell+cell/2,y*cell+cell/2,2.1,0,Math.PI*2);ctx.fill();}
+  // خوراکی آبی و خوراکی ممنوعه با علامت ×
+  ctx.beginPath();ctx.fillStyle='#347ee8';ctx.arc(food.x*cell+cell/2,food.y*cell+cell/2,12,0,Math.PI*2);ctx.fill();
+  const bx=badFood.x*cell+cell/2,by=badFood.y*cell+cell/2;
+  ctx.save();ctx.shadowColor='#ff465c';ctx.shadowBlur=10;ctx.strokeStyle='#ff5368';ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(bx-10,by-10);ctx.lineTo(bx+10,by+10);ctx.moveTo(bx+10,by-10);ctx.lineTo(bx-10,by+10);ctx.stroke();ctx.restore();
+  snake.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle='#347ee8';ctx.arc(p.x*cell+cell/2,p.y*cell+cell/2,i===0?13:11,0,Math.PI*2);ctx.fill();});
+  if(snake.length){const h=snake[0],cx=h.x*cell+cell/2,cy=h.y*cell+cell/2;let ex=0,ey=0;if(dir.x)ey=7;else ex=7;ctx.fillStyle='#07111f';ctx.beginPath();ctx.arc(cx-ex,cy-ey,2.1,0,7);ctx.arc(cx+ex,cy+ey,2.1,0,7);ctx.fill();}
+ }
+ function randomEmpty(){let p;do{p={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)}}while(snake.some(q=>q.x===p.x&&q.y===p.y)||(food&&p.x===food.x&&p.y===food.y)||(badFood&&p.x===badFood.x&&p.y===badFood.y));return p;}
+ function placeFood(){food={...randomEmpty(),expiresAt:Date.now()+FOOD_LIFETIME};}
+ function placeBadFood(){badFood={...randomEmpty(),expiresAt:Date.now()+FOOD_LIFETIME};}
+ function labels(){document.getElementById('snakeScore').textContent=fa(score);document.getElementById('snakeBest').textContent=fa(best);}
+ function finish(reason=''){playing=false;clearInterval(timer);if(score>best){best=score;localStorage.setItem('snakeBest',best)}labels();document.getElementById('snakeOverlayTitle').textContent='بازی تمام شد!';document.getElementById('snakeOverlayText').textContent=(reason||'به خودت و مسیرت دقت کن!')+' امتیازت: '+fa(score)+'  |  دوباره تلاش کن.';document.getElementById('snakeStart').textContent='شروع دوباره';overlay.style.display='flex';}
+ function step(){if(Date.now()>=food.expiresAt)placeFood();if(Date.now()>=badFood.expiresAt)placeBadFood();dir=nextDir;const h={x:(snake[0].x+dir.x+cols)%cols,y:(snake[0].y+dir.y+rows)%rows};if(snake.some(p=>p.x===h.x&&p.y===h.y)){finish('به خودت برخورد کردی!');return;}if(h.x===badFood.x&&h.y===badFood.y){snake.unshift(h);draw();finish('اوه! خوراکی ممنوعه را خوردی؛ مراقب علامت × باش!');return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;placeFood();}else snake.pop();labels();draw();}
+ window.startDino=()=>{snake=[{x:5,y:8},{x:4,y:8},{x:3,y:8},{x:2,y:8},{x:1,y:8}];dir=nextDir={x:1,y:0};score=0;food=null;badFood=null;placeFood();placeBadFood();labels();overlay.style.display='none';playing=true;clearInterval(timer);timer=setInterval(step,240);draw();};
+ window.snakeTurn=d=>{const m={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[d];if(m&&!(m.x===-dir.x&&m.y===-dir.y))nextDir=m;};
+ window.jumpDino=()=>{};
+ window.openGameWorld=()=>show('gameWorldView');
+ window.openDinoGame=()=>{show('dinoGameView');labels();draw();};
+ window.closeDinoGame=()=>{playing=false;clearInterval(timer);show('gameWorldView');};
+ document.addEventListener('keydown',e=>{const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];if(k&&document.getElementById('dinoGameView').classList.contains('active')){e.preventDefault();snakeTurn(k);}});
+ let sx=0,sy=0;canvas.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});canvas.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>18)snakeTurn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));},{passive:true});
+ canvas.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});canvas.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>18)snakeTurn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));});
+ labels();draw();
+})();
+</script>
+
+
+<script>
+(()=>{
+ let board=Array(9).fill(''),turn='X',scores={X:0,O:0},ended=false,mode='two',cpuTimer=null;
+ const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const cells=[...document.querySelectorAll('#ticBoard .tic-cell')];
+ const faT=n=>Number(n).toLocaleString('fa-IR');
+ const turnText=t=>`نوبت <b style="color:${t==='X'?'#fff':'#fff3d4'}">${t==='X'?'×':'○'}</b>`;
+ function render(win=[]){cells.forEach((b,i)=>{b.textContent=board[i]==='X'?'×':board[i]==='O'?'○':'';b.className='tic-cell'+(board[i]==='X'?' x':board[i]==='O'?' o':'')+(win.includes(i)?' win':'');b.disabled=!!board[i]||ended||(mode==='cpu'&&turn==='O');b.setAttribute('aria-label',`خانه ${faT(i+1)}${board[i]?'، '+(board[i]==='X'?'ضربدر':'دایره'):'، خالی'}`)});
+ document.getElementById('ticXScore').textContent=faT(scores.X);document.getElementById('ticOScore').textContent=faT(scores.O);
+ document.getElementById('ticXBox').classList.toggle('active',turn==='X'&&!ended);document.getElementById('ticOBox').classList.toggle('active',turn==='O'&&!ended);
+ document.getElementById('ticHint').textContent=mode==='cpu'?'شما با × بازی می‌کنید و رایانه با ○؛ رایانه بهترین حرکت را انتخاب می‌کند.':'دو نفره؛ × و ○ به نوبت خانه‌های خالی را انتخاب می‌کنند.';
+ }
+ function finishIfNeeded(){let line=wins.find(a=>a.every(k=>board[k]===turn));if(line){scores[turn]++;ended=true;render(line);document.getElementById('ticTurn').innerHTML=`🎉 برنده: <b style="color:${turn==='X'?'#fff':'#fff3d4'}">${turn==='X'?'×':'○'}</b>${mode==='cpu'?(turn==='X'?'، آفرین!':'، رایانه برنده شد!'):''}`;return true;}if(board.every(Boolean)){ended=true;render();document.getElementById('ticTurn').textContent='🤝 مساوی شد!';return true;}return false;}
+ function minimax(b,player,depth=0){if(wins.some(a=>a.every(k=>b[k]==='O')))return {score:10-depth};if(wins.some(a=>a.every(k=>b[k]==='X')))return {score:depth-10};if(b.every(Boolean))return {score:0};let best={score:player==='O'?-Infinity:Infinity,index:-1};for(let i=0;i<9;i++){if(b[i])continue;b[i]=player;const result=minimax(b,player==='O'?'X':'O',depth+1);b[i]='';if(player==='O'?result.score>best.score:result.score<best.score)best={score:result.score,index:i};}return best;}
+ function computerMove(){if(ended||mode!=='cpu'||turn!=='O')return;const move=minimax(board,'O').index;if(move<0)return;board[move]='O';turn='O';if(finishIfNeeded())return;turn='X';render();document.getElementById('ticTurn').innerHTML=turnText('X');}
+ function play(i){if(ended||board[i]||(mode==='cpu'&&turn!=='X'))return;board[i]=turn;if(finishIfNeeded())return;turn=turn==='X'?'O':'X';render();document.getElementById('ticTurn').innerHTML=turnText(turn);if(mode==='cpu'&&turn==='O'){cells.forEach(b=>b.disabled=true);clearTimeout(cpuTimer);cpuTimer=setTimeout(computerMove,420);}}
+ cells.forEach((b,i)=>b.addEventListener('click',()=>play(i)));
+ window.ticSetMode=m=>{mode=m;document.getElementById('ticModeChoices').hidden=true;document.getElementById('ticPlayArea').hidden=false;ticNewRound();};
+ window.ticChooseMode=()=>{clearTimeout(cpuTimer);document.getElementById('ticPlayArea').hidden=true;document.getElementById('ticModeChoices').hidden=false;};
+ window.ticNewRound=()=>{clearTimeout(cpuTimer);board=Array(9).fill('');turn='X';ended=false;render();document.getElementById('ticTurn').innerHTML=turnText('X');};
+ window.ticResetScores=()=>{scores={X:0,O:0};ticNewRound();};
+ window.openTicGame=()=>{show('ticGameView');window.ticChooseMode();};
+ window.closeTicGame=()=>{clearTimeout(cpuTimer);show('gameWorldView');};
+ render();
+})();
+</script>
+
+<script>
+(()=>{
+ const N=5, total=4; let mode='two',turn='blue',scores={blue:0,red:0},h=[],v=[],boxes=[],ended=false,cpuTimer=null;
+ const $=id=>document.getElementById(id), fa=n=>Number(n).toLocaleString('fa-IR');
+ const edgeId=(type,r,c)=>type+'-'+r+'-'+c;
+ function init(){h=Array.from({length:N},()=>Array(N-1).fill(''));v=Array.from({length:N-1},()=>Array(N).fill(''));boxes=Array.from({length:N-1},()=>Array(N-1).fill(''));ended=false;turn='blue';render();$('dotsTurn').textContent='نوبت آبی 🔵';}
+ function render(){let html='';for(let r=0;r<2*N-1;r++){for(let c=0;c<2*N-1;c++){if(r%2===0&&c%2===0)html+='<span class="dots-dot"></span>';else if(r%2===0) {let rr=r/2,cc=(c-1)/2,cl=h[rr][cc];html+=`<button class="dots-edge h ${cl}" data-edge="${edgeId('h',rr,cc)}" aria-label="خط افقی ${rr+1} ${cc+1}" ${cl||ended?'disabled':''}></button>`;}else if(c%2===0){let rr=(r-1)/2,cc=c/2,cl=v[rr][cc];html+=`<button class="dots-edge v ${cl}" data-edge="${edgeId('v',rr,cc)}" aria-label="خط عمودی ${rr+1} ${cc+1}" ${cl||ended?'disabled':''}></button>`;}else{let cl=boxes[(r-1)/2][(c-1)/2];html+=`<span class="dots-box ${cl}"></span>`;}}}
+ $('dotsBoard').innerHTML=html;$('dotsBoard').querySelectorAll('[data-edge]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.edge)));
+ $('dotsBlueScore').textContent=fa(scores.blue);$('dotsRedScore').textContent=fa(scores.red);$('dotsBlueBox').classList.toggle('active',turn==='blue'&&!ended);$('dotsRedBox').classList.toggle('active',turn==='red'&&!ended);
+ }
+ function adjacent(type,r,c){let a=[];if(type==='h'){if(r>0)a.push([r-1,c]);if(r<N-1)a.push([r,c]);}else{if(c>0)a.push([r,c-1]);if(c<N-1)a.push([r,c]);}return a;}
+ function complete(type,r,c){let got=0;for(const [br,bc] of adjacent(type,r,c)){if(boxes[br][bc])continue;if(h[br][bc]&&h[br+1][bc]&&v[br][bc]&&v[br][bc+1]){boxes[br][bc]=turn;scores[turn]++;got++;}}return got;}
+ function play(id){if(ended)return;let [type,rs,cs]=id.split('-'),r=+rs,c=+cs;if((type==='h'?h[r][c]:v[r][c]))return;(type==='h'?h[r][c]=turn:v[r][c]=turn);let got=complete(type,r,c);if(boxes.flat().every(Boolean)){ended=true;$('dotsTurn').textContent=scores.blue===scores.red?'🤝 بازی مساوی شد!':`🏆 برنده ${scores.blue>scores.red?'آبی 🔵':'قرمز 🔴'} شد!`;render();return;}if(!got)turn=turn==='blue'?'red':'blue';render();$('dotsTurn').textContent=`نوبت ${turn==='blue'?'آبی 🔵':'قرمز 🔴'}${got?'؛ یک خانه گرفتی، دوباره بازی کن!':''}`;if(mode==='cpu'&&turn==='red'&&!ended){$('dotsBoard').querySelectorAll('button').forEach(b=>b.disabled=true);clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuMove,450);}}
+ function cpuMove(){if(ended||mode!=='cpu'||turn!=='red')return;let opts=[];for(let r=0;r<N;r++)for(let c=0;c<N-1;c++)if(!h[r][c])opts.push(edgeId('h',r,c));for(let r=0;r<N-1;r++)for(let c=0;c<N;c++)if(!v[r][c])opts.push(edgeId('v',r,c));let best=null,bestScore=-999;for(const id of opts){let [t,rs,cs]=id.split('-'),r=+rs,c=+cs;let adj=adjacent(t,r,c),gain=adj.filter(([br,bc])=>!boxes[br][bc]&&((h[br][bc]?1:0)+(h[br+1][bc]?1:0)+(v[br][bc]?1:0)+(v[br][bc+1]?1:0)===3)).length;let risk=adj.filter(([br,bc])=>!boxes[br][bc]&&((h[br][bc]?1:0)+(h[br+1][bc]?1:0)+(v[br][bc]?1:0)+(v[br][bc+1]?1:0)===2)).length;let sc=gain*10-risk*2+Math.random()*.01;if(sc>bestScore){bestScore=sc;best=id;}}if(best)play(best);}
+ window.dotsSetMode=m=>{mode=m;$('dotsMode').hidden=true;$('dotsPlay').hidden=false;scores={blue:0,red:0};init();};window.dotsChooseMode=()=>{clearTimeout(cpuTimer);$('dotsPlay').hidden=true;$('dotsMode').hidden=false;};window.dotsNewRound=()=>{clearTimeout(cpuTimer);init();};window.dotsResetScores=()=>{scores={blue:0,red:0};init();};window.openDotsGame=()=>{show('dotsGameView');dotsChooseMode();};window.closeDotsGame=()=>{clearTimeout(cpuTimer);show('gameWorldView');};
+})();
+</script>
+
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),fa=n=>Number(n).toLocaleString('fa-IR');
+ const nums=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+ let mode='two',scores=[301,301],turn=0,throws=0,ended=false,last='—',cpuTimer=null;
+ const polar=(r,a)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
+ function wedge(a1,a2,r1,r2){let p1=polar(r2,a1),p2=polar(r2,a2),p3=polar(r1,a2),p4=polar(r1,a1);return `M${p1[0]},${p1[1]} A${r2},${r2} 0 0 1 ${p2[0]},${p2[1]} L${p3[0]},${p3[1]} A${r1},${r1} 0 0 0 ${p4[0]},${p4[1]} Z`;}
+ function drawTarget(){let h='<circle cx="200" cy="200" r="190" fill="#08090b"/><circle cx="200" cy="200" r="178" fill="#f7f7f2"/>';for(let i=0;i<20;i++){let a1=-Math.PI/2+i*Math.PI/10,a2=a1+Math.PI/10,fill=i%2?'#111':'#fff';h+=`<path d="${wedge(a1,a2,28,178)}" fill="${fill}"/>`;h+=`<path d="${wedge(a1,a2,150,164)}" fill="${i%2?'#a84ca9':'#13b99f'}"/>`;h+=`<path d="${wedge(a1,a2,91,105)}" fill="${i%2?'#a84ca9':'#13b99f'}"/>`;let mid=(a1+a2)/2,[x,y]=polar(184,mid);h+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">${nums[i]}</text>`;}h+='<circle cx="200" cy="200" r="28" fill="#13b99f"/><circle cx="200" cy="200" r="13" fill="#ed3f43" stroke="#fff" stroke-width="3"/><g id="dartAimGuide"><path id="dartAimLine" d="M200 390 L200 220" stroke="#18b9ad" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/><circle id="dartAimMarker" cx="200" cy="220" r="10" fill="none" stroke="#18b9ad" stroke-width="4"/><circle id="dartAimCenter" cx="200" cy="220" r="2.5" fill="#18b9ad"/></g><g id="dartProjectile" visibility="hidden"><path d="M-34 8 L22 -8" stroke="#222328" stroke-width="7" stroke-linecap="round"/><path d="M22 -8 L9 -17 L13 -3 Z" fill="#d9e3e8" stroke="#222328" stroke-width="2"/><path d="M-34 8 L-46 -5 L-42 12 L-48 21 Z" fill="#ed526b" stroke="#111" stroke-width="2"/><circle cx="-34" cy="8" r="3" fill="#18b9ad"/></g>'; $('dartTarget').innerHTML=h;drawAim();}
+ function render(){ $('dartThrowBtn').disabled=ended||(mode==='cpu'&&turn===1); $('dartS1').textContent=fa(scores[0]);$('dartS2').textContent=fa(scores[1]);$('dartP1').classList.toggle('active',turn===0&&!ended);$('dartP2').classList.toggle('active',turn===1&&!ended);$('dartThrows').textContent=fa(throws)+' / ۳';$('dartLast').textContent=last==='—'?'—':fa(last);$('dartP2Name').textContent=mode==='cpu'?'رایانه':'بازیکن قرمز';}
+ function getScore(evt){let svg=$('dartTarget'),pt=svg.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;let q=pt.matrixTransform(svg.getScreenCTM().inverse()),dx=q.x-200,dy=q.y-200,r=Math.hypot(dx,dy);if(r>178)return 0;if(r<=13)return 50;if(r<=28)return 25;let angle=Math.atan2(dy,dx),idx=Math.floor((((angle+Math.PI/2+Math.PI*2)%(Math.PI*2))/(Math.PI/10)));let base=nums[idx];if(r>=164)return base*2;if(r>=150&&r<=164)return base*2;if(r>=91&&r<=105)return base*3;return base;}
+ let aimX=0.5,aimY=0.5,raf=0,aimStart=0,shotBusy=false,phase='height',lockedY=.5,lockedX=.5;
+ function animateAim(ts){
+   if(!$('dartPlay')||$('dartPlay').hidden||ended||shotBusy||(mode==='cpu'&&turn===1)){if($('dartPlay')&&!$('dartPlay').hidden&&!ended)raf=requestAnimationFrame(animateAim);return;}
+   if(!aimStart)aimStart=ts;
+   const t=(ts-aimStart)/1000;
+   if(phase==='height') aimY=.5+.43*Math.sin(t*1.35+1.05);
+   else if(phase==='direction') aimX=.5+.44*Math.sin(t*1.85);
+   drawAim();raf=requestAnimationFrame(animateAim);
+ }
+ function drawAim(){
+   const hm=$('dartHmarker'),vm=$('dartVmarker');
+   if(hm)hm.style.left=(8+aimX*84)+'%';if(vm)vm.style.top=(8+aimY*84)+'%';
+   const px=35+aimX*330,py=35+aimY*330;
+   const line=$('dartAimLine'),marker=$('dartAimMarker'),center=$('dartAimCenter');
+   if(line)line.setAttribute('d',`M200 390 L${px} ${py}`);
+   if(marker){marker.setAttribute('cx',px);marker.setAttribute('cy',py);}
+   if(center){center.setAttribute('cx',px);center.setAttribute('cy',py);}
+   if($('dartAimXVal'))$('dartAimXVal').textContent=Math.round((phase==='direction'?aimX:lockedX)*100)+'٪';
+   if($('dartPowerVal'))$('dartPowerVal').textContent=Math.round((phase==='height'?aimY:lockedY)*100)+'٪';
+   const status=$('dartStatus');
+   if(status&&!shotBusy)status.textContent=phase==='height'?'مرحله ۱ از ۲: ارتفاع را تنظیم کن و ثبت ارتفاع را بزن.':'مرحله ۲ از ۲: حالا جهت را تنظیم کن و دارت را پرتاب کن.';
+   $('dartThrowBtn').textContent=phase==='height'?'↕ ثبت ارتفاع':'🎯 ثبت جهت و پرتاب';
+   $('dartThrowBtn').setAttribute('aria-label',phase==='height'?'ثبت ارتفاع':'ثبت جهت و پرتاب دارت');
+ }
+ function scoreAt(p){let dx=p.x-200,dy=p.y-200,r=Math.hypot(dx,dy);if(r>178)return 0;if(r<=13)return 50;if(r<=28)return 25;let angle=Math.atan2(dy,dx),idx=Math.floor((((angle+Math.PI/2+Math.PI*2)%(Math.PI*2))/(Math.PI/10)));let base=nums[idx];if(r>=164)return base*2;if(r>=150&&r<=164)return base*2;if(r>=91&&r<=105)return base*3;return base;}
+ function performDart(){
+   if(ended||shotBusy||(mode==='cpu'&&turn===1))return;
+   if(phase==='height'){
+     lockedY=aimY;phase='direction';aimStart=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(animateAim);drawAim();
+     $('dartStatus').textContent='ارتفاع ثبت شد! حالا جهت را با نشانگر افقی تنظیم کن.';return;
+   }
+   lockedX=aimX;aimX=lockedX;aimY=lockedY;shotBusy=true;cancelAnimationFrame(raf);
+   const p={x:35+lockedX*330,y:35+lockedY*330},value=scoreAt(p),projectile=$('dartProjectile'),guide=$('dartAimGuide');
+   if(guide)guide.style.opacity='.12';
+   if(projectile){projectile.setAttribute('visibility','visible');projectile.setAttribute('transform','translate(200 420) rotate(-16)');}
+   $('dartStatus').textContent='🎯 دارت پرتاب شد…';
+   const from={x:200,y:420},to={x:p.x,y:p.y},begin=performance.now(),duration=620;
+   function fly(now){const k=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-k,3),x=from.x+(to.x-from.x)*ease,y=from.y+(to.y-from.y)*ease;
+     if(projectile)projectile.setAttribute('transform',`translate(${x} ${y}) rotate(-16)`);
+     if(k<1){requestAnimationFrame(fly);return;}
+     if(projectile){projectile.setAttribute('visibility','hidden');}
+     if(guide)guide.style.opacity='1';shotBusy=false;
+     const pin=$('dartHitMark');if(pin)pin.remove();
+     const svg=$('dartTarget'),hit=document.createElementNS('http://www.w3.org/2000/svg','circle');hit.setAttribute('id','dartHitMark');hit.setAttribute('cx',p.x);hit.setAttribute('cy',p.y);hit.setAttribute('r','5');hit.setAttribute('fill','#ed526b');hit.setAttribute('stroke','#fff');hit.setAttribute('stroke-width','2');svg.appendChild(hit);
+     throwAt(value);
+     if(!ended&&!(mode==='cpu'&&turn===1)){phase='height';aimStart=0;aimX=.5;aimY=.5;raf=requestAnimationFrame(animateAim);drawAim();}
+   }
+   requestAnimationFrame(fly);
+ }
+ function finish(msg){ended=true;$('dartStatus').textContent=msg;render();}
+ function throwAt(value,fromCpu=false){if(ended|| (mode==='cpu'&&turn===1&&!fromCpu))return;let before=scores[turn],after=before-value;last=value;if(after<0||after===1){throws=3;render();$('dartStatus').textContent=`امتیاز ${fa(value)}؛ نوبت باطل شد!`;endTurn();return;}scores[turn]=after;throws++;render();if(after===0){finish(turn===0?'🎉 آفرین! شما برنده شدی!':'🏆 بازیکن قرمز برنده شد!');return;}$('dartStatus').textContent=`${fa(value)} امتیاز گرفتی!`+(throws<3?' دارت بعدی را پرتاب کن.':'');if(throws>=3)endTurn();}
+ function endTurn(){throws=0;turn=1-turn;render();$('dartStatus').textContent=mode==='cpu'&&turn===1?'نوبت رایانه است…':'نوبت بازیکن '+(turn===0?'آبی':'قرمز')+' است.';if(mode==='cpu'&&turn===1&&!ended){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuPlay,650);}}
+ function cpuPlay(){if(ended||mode!=='cpu'||turn!==1)return;let remain=scores[1],v;if(remain<=50)v=remain;else{let choices=[20,20,19,18,17,16,15,25,40,45,60];v=choices[Math.floor(Math.random()*choices.length)];if(v>=remain)v=remain>40?20:remain-2;}throwAt(v,true);if(!ended&&turn===1){cpuTimer=setTimeout(cpuPlay,500);}else if(!ended){aimStart=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(animateAim);}}
+ $('dartThrowBtn').addEventListener('click',performDart);
+ window.dartSetMode=m=>{mode=m;scores=[301,301];turn=0;throws=0;ended=false;last='—';$('dartMode').hidden=true;$('dartPlay').hidden=false;aimX=.5;aimY=.5;lockedX=.5;lockedY=.5;phase='height';aimStart=0;shotBusy=false;drawTarget();drawAim();render();cancelAnimationFrame(raf);raf=requestAnimationFrame(animateAim);$('dartStatus').textContent='منتظر لحظه مناسب بمان و دکمه پرتاب را بزن!';};
+ window.dartChooseMode=()=>{clearTimeout(cpuTimer);cancelAnimationFrame(raf);$('dartPlay').hidden=true;$('dartMode').hidden=false;};
+ window.dartNewRound=()=>{clearTimeout(cpuTimer);scores=[301,301];turn=0;throws=0;ended=false;last='—';render();aimX=.5;aimY=.5;lockedX=.5;lockedY=.5;phase='height';aimStart=0;shotBusy=false;drawAim();cancelAnimationFrame(raf);raf=requestAnimationFrame(animateAim);$('dartStatus').textContent='دور جدید شروع شد؛ زمان مناسب را انتخاب کن!';};
+ window.dartResetScores=window.dartNewRound;
+ window.openDartGame=()=>{show('dartGameView');dartChooseMode();};window.closeDartGame=()=>{clearTimeout(cpuTimer);cancelAnimationFrame(raf);show('gameWorldView');};
+ drawTarget();
+})();
+</script>
+
+</body></html>
